@@ -230,6 +230,16 @@
 },
 {
 "artist": "Ken Carson",
+"title": "Possession",
+"date": "2026-07-10",
+"type": "single",
+"cover": "covers/ken_carson_18.jpg",
+"tracks": [
+"LJNp06rjfUg"
+]
+},
+{
+"artist": "Ken Carson",
 "title": "xperiment",
 "date": "2026-07-03",
 "type": "album",
@@ -308,16 +318,6 @@
 "cover": "covers/protect_5.jpg",
 "tracks": [
 "diNEhHKRRKw"
-]
-},
-{
-"artist": "Ken Carson",
-"title": "the acronym",
-"date": "2025-12-12",
-"type": "single",
-"cover": "covers/ken_carson_10.jpg",
-"tracks": [
-"s2cZAbja5qo"
 ]
 }
 ]
