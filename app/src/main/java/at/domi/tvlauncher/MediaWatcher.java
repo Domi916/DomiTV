@@ -276,7 +276,7 @@ public class MediaWatcher extends NotificationListenerService {
                 return;
             }
             // Video geladen, startet aber nicht von selbst: einmal anstupsen
-            if (awaitingOurs && embedReady && !nudged && since > 4000 && (embedState == -1 || embedState == 5 || embedState == 2)) {
+            if (awaitingOurs && embedReady && !nudged && since > 4000 && (embedState == 5 || embedState == 2)) {
                 nudged = true;
                 log(appCtx, "Player startet nicht von selbst -> Play");
                 HomeWatcherService.embedCmd("play()");

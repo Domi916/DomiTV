@@ -26,6 +26,10 @@ final class EmbedPlayer {
     final WebView web;
     final Handler ui = new Handler(Looper.getMainLooper());
     boolean destroyed = false;
+    /** Seite + YouTube-Skript fertig? Vorher gemerkte Songs werden dann geladen. */
+    boolean jsReady = false;
+    String pendId = null;
+    long pendStart = 0;
 
     static final String HTML = "<!DOCTYPE html><html><head>"
             + "<meta name='viewport' content='width=device-width,initial-scale=1'>"
@@ -73,12 +77,26 @@ final class EmbedPlayer {
         });
         web.addJavascriptInterface(new Bridge(), "Domi");
         web.loadDataWithBaseURL(ORIGIN + "/", HTML, "text/html", "utf-8", null);
-        MediaWatcher.log(c, "Player: wird geladen");
+        MediaWatcher.log(c, "Player: wird geladen (" + webViewInfo(c) + ")");
     }
 
     /** Song laden und abspielen (ab startMs). */
     void load(String id, long startMs) {
+        if (!jsReady) { pendId = id; pendStart = startMs; return; }
         js("load('" + id.replaceAll("[^A-Za-z0-9_-]", "") + "'," + (startMs / 1000) + ")");
+    }
+
+    /** Welche WebView-Version der Stick hat (fürs Protokoll). */
+    static String webViewInfo(Context c) {
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 26) {
+                android.content.pm.PackageInfo p = WebView.getCurrentWebViewPackage();
+                if (p != null) return p.packageName + " " + p.versionName;
+            }
+            String ua = WebSettings.getDefaultUserAgent(c);
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("Chrome/([0-9.]+)").matcher(ua);
+            return m.find() ? "Chrome " + m.group(1) : ua;
+        } catch (Throwable e) { return "WebView ?"; }
     }
 
     void js(String code) {
@@ -102,7 +120,12 @@ final class EmbedPlayer {
     final class Bridge {
         @JavascriptInterface
         public void ready() {
-            ui.post(new Runnable() { public void run() { if (!destroyed) MediaWatcher.onEmbedReady(); } });
+            ui.post(new Runnable() { public void run() {
+                if (destroyed) return;
+                jsReady = true;
+                MediaWatcher.onEmbedReady();
+                if (pendId != null) { String id = pendId; pendId = null; load(id, pendStart); }
+            } });
         }
 
         @JavascriptInterface
