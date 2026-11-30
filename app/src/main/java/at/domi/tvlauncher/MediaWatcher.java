@@ -234,12 +234,16 @@ public class MediaWatcher extends NotificationListenerService {
         }
     }
 
+    /** Nur Emulator-Test: bei Fehlern stehen bleiben, damit man die Meldung im Player sieht. */
+    static boolean testNoFallback = false;
+
     static void onEmbedError(int code, String vid) {
         if (!active || !embed) return;
         String id = currentId();
         if (id == null) return;
         embedFails++;
         log(appCtx, "Player-Fehler " + code + " bei " + id + (code == 101 || code == 150 ? " (darf nicht eingebettet werden)" : ""));
+        if (testNoFallback) return;
         if ((code == 101 || code == 150) && embedPlayed > 0) markNoEmbed(appCtx, id);
         // geht gar nichts (3 Fehler hintereinander, noch kein einziger Song gespielt): zurück zum alten Weg über die YouTube-App
         if (embedPlayed == 0 && embedFails >= 3) {

@@ -20,8 +20,8 @@ import android.webkit.WebViewClient;
  */
 final class EmbedPlayer {
     static final String TAG = "DomiTV";
-    /** Herkunft der Seite (YouTube verlangt eine echte https-Herkunft, sonst Fehler 152/153). */
-    static final String ORIGIN = "https://domi916.github.io";
+    /** Herkunft der Seite = App-ID, so verlangt es YouTube für Apps (Referer "https://<App-ID>", sonst Fehler 150/152/153). */
+    static final String ORIGIN = "https://at.domi.tvlauncher";
 
     final WebView web;
     final Handler ui = new Handler(Looper.getMainLooper());

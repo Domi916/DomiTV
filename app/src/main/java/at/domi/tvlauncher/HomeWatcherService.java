@@ -148,6 +148,7 @@ public class HomeWatcherService extends AccessibilityService {
             if ("nowait".equals(t)) { overlay.setWaiting(false); return; }
             if ("embed".equals(t)) {
                 java.util.List<String> ids = new java.util.ArrayList<>(java.util.Arrays.asList(i.getStringExtra("ids").split(",")));
+                MediaWatcher.testNoFallback = i.getBooleanExtra("nofallback", false);
                 MediaWatcher.startList(HomeWatcherService.this, "com.google.android.youtube.tv", "daily", ids);
                 return;
             }
