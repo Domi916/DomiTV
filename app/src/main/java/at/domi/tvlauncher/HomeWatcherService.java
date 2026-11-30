@@ -88,6 +88,12 @@ public class HomeWatcherService extends AccessibilityService {
         s.h.post(new Runnable() { public void run() { if (s.overlay != null) s.overlay.closePlayer(); } });
     }
 
+    static void overlayBadge(final String text) {
+        final HomeWatcherService s = instance;
+        if (s == null) return;
+        s.h.post(new Runnable() { public void run() { if (s.overlay != null && s.overlay.added) s.overlay.badge(text); } });
+    }
+
     static void overlayStatus(final String text) {
         final HomeWatcherService s = instance;
         if (s == null) return;

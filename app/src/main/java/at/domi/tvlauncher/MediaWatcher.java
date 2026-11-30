@@ -249,6 +249,7 @@ public class MediaWatcher extends NotificationListenerService {
         if (embedPlayed == 0 && embedFails >= 3) {
             embedBroken = true;
             log(appCtx, "eigener Player geht hier nicht -> YouTube-App");
+            HomeWatcherService.overlayBadge("Eigener Player geht nicht (Fehler " + code + ") – spiele über die YouTube-App");
             HomeWatcherService.embedClose();
             embed = false;   // (die schwarze Seite bleibt darunter, YouTube kommt darüber)
             mh.removeCallbacks(embedCheck);
