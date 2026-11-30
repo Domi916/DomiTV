@@ -62,6 +62,14 @@
         <receiver android:name=".Updater$Result" android:exported="false" />
 
         <!-- Nach einem Update automatisch wieder starten -->
+        <activity
+            android:name=".PlayerHost"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="landscape"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
         <receiver android:name=".Wecker" android:exported="false" />
         <receiver android:name=".Admin" android:exported="true"
             android:permission="android.permission.BIND_DEVICE_ADMIN">

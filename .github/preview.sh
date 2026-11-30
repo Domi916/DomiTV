@@ -83,6 +83,18 @@ adb shell input keyevent 22; sleep 0.6; adb shell input keyevent 23; sleep 0.8; 
 sleep 2.5; shot 42_quiz_next
 for r in 2 3 4 5 6 7 8 9 10; do adb shell input keyevent 23; sleep 3.2; done; sleep 3; shot 44_quiz_end
 adb shell input keyevent 4; sleep 1.5; shot 43_quiz_closed
+# Eigener Player: echter Song über den eingebetteten YouTube-Player
+adb shell am start -n at.domi.tvlauncher/.MainActivity >/dev/null; sleep 2
+adb shell am broadcast -a at.domi.tvlauncher.TEST_OVERLAY --es title embed --es ids "hHgKJNqZapM,JFYYpxio08w,LVZ71Rqobdo"
+sleep 12; shot 50_embed_a
+sleep 10; shot 51_embed_b
+adb shell input keyevent 23; sleep 2; shot 52_embed_pause
+adb shell input keyevent 23; sleep 3
+adb shell input keyevent 22; sleep 12; shot 53_embed_next
+adb shell input keyevent 82; sleep 2; adb shell input keyevent 82; sleep 4; shot 54_embed_video
+adb shell input keyevent 82; sleep 2
+adb shell input keyevent 4; sleep 3; shot 55_embed_back
+adb shell run-as at.domi.tvlauncher cat files/shuffle.log > shots/shuffle.log 2>&1
 adb shell dumpsys gfxinfo at.domi.tvlauncher > shots/gfxinfo.txt
 adb logcat -d -s AndroidRuntime:E DomiTV:* > shots/logcat.txt
 adb logcat -d | grep -iE "FATAL|Exception|DomiTV" | head -100 > shots/errors.txt

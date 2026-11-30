@@ -98,6 +98,15 @@ public class MediaWatcher extends NotificationListenerService {
         startQueue(c, pkg, index, Rapper.LIST[index].songs(c), true, firstId);
     }
 
+    // ---------- Eigener Player (YouTube-Player zum Einbetten in Domi TV) ----------
+    /** true: Musik läuft im eigenen Player in Domi TV. false: alter Weg über die YouTube-App. */
+    static volatile boolean embed = true;
+    /** Der eigene Player geht auf diesem Gerät nicht (mehrere Fehler ohne einen einzigen gespielten Song). */
+    static boolean embedBroken = false;
+    static int embedState = -9, embedFails = 0, embedPlayed = 0;
+    static long lastTickAt = 0, bufferingSince = 0;
+    static boolean embedReady = false, nudged = false;
+
     static void startQueue(Context c, String pkg, int index, List<String> songs, boolean shuffle, String firstId) {
         Rapper r = Rapper.LIST[index];
         queue.clear();
@@ -118,7 +127,15 @@ public class MediaWatcher extends NotificationListenerService {
             try { requestRebind(new ComponentName(c, MediaWatcher.class)); } catch (Throwable ignored) { }
         }
         unmuteHard(c);
-        log(c, "Shuffle gestartet: " + (mood != null ? "Stimmung " + mood : r.name) + " (" + queue.size() + " Songs)");
+        embed = !embedBroken && c.getSharedPreferences("domitv", Context.MODE_PRIVATE).getBoolean("eigenerPlayer", true);
+        embedState = -9; embedFails = 0; embedPlayed = 0; embedReady = false;
+        lastTickAt = SystemClock.elapsedRealtime();
+        if (embed) {
+            PlayerHost.open(c.getApplicationContext());
+            mh.removeCallbacks(embedCheck);
+            mh.postDelayed(embedCheck, 1000);
+        }
+        log(c, (embed ? "[eigener Player] " : "[YouTube-App] ") + "Shuffle gestartet: " + (mood != null ? "Stimmung " + mood : r.name) + " (" + queue.size() + " Songs)");
         HomeWatcherService.overlayShow(index);
         // Lautstärke-Angleichung aus: sie hat die Lautstärke hörbar pumpen lassen
         Loudness.off();
@@ -133,6 +150,9 @@ public class MediaWatcher extends NotificationListenerService {
     static void stop() {
         if (active) log(null, "Shuffle beendet");
         active = false;
+        mh.removeCallbacks(embedCheck);
+        HomeWatcherService.embedClose();
+        PlayerHost.close();
         unmute();
         Loudness.off();
         HomeWatcherService.overlayHide();
@@ -153,6 +173,145 @@ public class MediaWatcher extends NotificationListenerService {
             w.close();
         } catch (Exception ignored) { }
     }
+
+    static java.util.Set<String> noEmbed(Context c) {
+        return new java.util.HashSet<>(c.getSharedPreferences("domitv", Context.MODE_PRIVATE)
+                .getStringSet("noEmbed", new java.util.HashSet<String>()));
+    }
+
+    static void markNoEmbed(Context c, String id) {
+        java.util.Set<String> s = noEmbed(c);
+        s.add(id);
+        c.getSharedPreferences("domitv", Context.MODE_PRIVATE).edit().putStringSet("noEmbed", s).apply();
+    }
+
+    static final String[] STATE = {"zu Ende", "spielt", "Pause", "puffert", "?", "bereit"};
+
+    static void onEmbedReady() {
+        embedReady = true;
+        log(appCtx, "Player bereit");
+    }
+
+    /** Zustand vom eigenen Player (4× pro Sekunde): -1 neu, 0 zu Ende, 1 spielt, 2 Pause, 3 puffert, 5 bereit. */
+    static void onEmbedState(int st, long t, long dur, String ytTitle, String vid) {
+        if (!active || !embed) return;
+        long now = SystemClock.elapsedRealtime();
+        lastTickAt = now;
+        String id = currentId();
+        if (id == null || (vid != null && !vid.isEmpty() && !vid.equals(id))) return;   // noch das alte Video
+        if (st != embedState) {
+            if (st >= 0 && st < STATE.length) log(appCtx, "Player: " + STATE[st] + (t > 0 ? " bei " + t / 1000 + " s" : ""));
+            if (st == 3) bufferingSince = now;
+            embedState = st;
+        }
+        if (st == 1 || st == 2) bufferingSince = 0;
+        playing = st == 1;
+        if (t > 0 && (st == 1 || st == 2 || st == 3)) { lastPos = t; lastPosAt = now; speed = 1f; }
+        if (dur > 0) curDur = dur;
+        if (st == 1 && awaitingOurs) {
+            awaitingOurs = false;
+            stuck = 0;
+            embedFails = 0;
+            embedPlayed++;
+            String[] info = null;
+            String v = titles(appCtx).get(id);
+            if (v != null) info = v.split("\u0000");
+            String title = info != null ? info[0] : (ytTitle == null || ytTitle.isEmpty() ? "Song" : ytTitle);
+            String artist = info != null && info.length > 1 ? info[1] : rapperName;
+            ourTitle = title;
+            trackAt = now; wallBase = 0; wallStart = now; silentMs = 0;
+            log(appCtx, "unser Song: " + title + " / " + artist + " dur=" + dur);
+            String who = whoSings(title, artist);
+            Library.record(appCtx, who, LyricsOverlay.cleanTitle(title, who));
+            Library.history(appCtx, id, who, LyricsOverlay.cleanTitle(title, who));
+            HomeWatcherService.overlayTrack(title, artist, dur);
+            prefetchNext(appCtx);
+        }
+        if (st == 0 && !awaitingOurs) {
+            pos++;
+            HomeWatcherService.overlaySwitching();
+            play(appCtx);
+        }
+    }
+
+    static void onEmbedError(int code, String vid) {
+        if (!active || !embed) return;
+        String id = currentId();
+        if (id == null) return;
+        embedFails++;
+        log(appCtx, "Player-Fehler " + code + " bei " + id + (code == 101 || code == 150 ? " (darf nicht eingebettet werden)" : ""));
+        if ((code == 101 || code == 150) && embedPlayed > 0) markNoEmbed(appCtx, id);
+        // geht gar nichts (3 Fehler hintereinander, noch kein einziger Song gespielt): zurück zum alten Weg über die YouTube-App
+        if (embedPlayed == 0 && embedFails >= 3) {
+            embedBroken = true;
+            log(appCtx, "eigener Player geht hier nicht -> YouTube-App");
+            HomeWatcherService.embedClose();
+            embed = false;   // (die schwarze Seite bleibt darunter, YouTube kommt darüber)
+            mh.removeCallbacks(embedCheck);
+            HomeWatcherService.overlaySwitching();
+            play(appCtx);
+            return;
+        }
+        pos++;
+        HomeWatcherService.overlaySwitching();
+        play(appCtx);
+    }
+
+    /** Überwachung des eigenen Players (läuft unabhängig vom Benachrichtigungs-Dienst). */
+    static final Runnable embedCheck = new Runnable() {
+        public void run() {
+            if (!active || !embed) return;
+            mh.postDelayed(this, 500);
+            long now = SystemClock.elapsedRealtime();
+            long since = now - launchedAt;
+            // Player antwortet gar nicht mehr (WebView hängt): neu aufbauen und an der Stelle weitermachen
+            long limit = embedReady ? 8000 : 20000;   // beim allerersten Laden darf es länger dauern
+            if (now - lastTickAt > limit && since > limit) {
+                long at = awaitingOurs ? 0 : Math.max(0, position() - 2000);
+                log(appCtx, "Player antwortet nicht -> neu aufbauen (bei " + at / 1000 + " s)");
+                HomeWatcherService.embedClose();
+                embedReady = false;
+                lastTickAt = now;
+                play(appCtx, at, true);
+                return;
+            }
+            // Video geladen, startet aber nicht von selbst: einmal anstupsen
+            if (awaitingOurs && embedReady && !nudged && since > 4000 && (embedState == -1 || embedState == 5 || embedState == 2)) {
+                nudged = true;
+                log(appCtx, "Player startet nicht von selbst -> Play");
+                HomeWatcherService.embedCmd("play()");
+            }
+            // Song startet nicht
+            if (awaitingOurs && !retryTried && since > 15000) {
+                retryTried = true;
+                log(appCtx, "Song startet nach 15 s nicht, lade nochmal");
+                play(appCtx, 0, true);
+                return;
+            }
+            if (awaitingOurs && since > 30000) {
+                stuck++;
+                if (stuck >= 3) { log(appCtx, "Player lädt nichts, Shuffle beendet"); stop(); }
+                else { log(appCtx, "Song lädt nicht, nächster"); pos++; HomeWatcherService.overlaySwitching(); play(appCtx); }
+                return;
+            }
+            // puffert zu lange (Internet hängt): an der Stelle neu laden, beim 3. Mal nächster Song
+            if (!awaitingOurs && embedState == 3 && bufferingSince > 0 && now - bufferingSince > 12000) {
+                bufferingSince = 0;
+                if (stalls < 2) {
+                    stalls++;
+                    long at = Math.max(0, position() - 2000);
+                    log(appCtx, "puffert seit 12 s -> neu laden bei " + at / 1000 + " s");
+                    HomeWatcherService.overlayStatus("Internet hakt – lade neu …");
+                    play(appCtx, at, true);
+                } else {
+                    log(appCtx, "Song puffert immer wieder -> nächster Song");
+                    pos++;
+                    HomeWatcherService.overlaySwitching();
+                    play(appCtx);
+                }
+            }
+        }
+    };
 
     /** Letzte Zeilen des Protokolls (für die Anzeige, wenn etwas hängt). */
     static String tail(int n) {
@@ -208,6 +367,12 @@ public class MediaWatcher extends NotificationListenerService {
      *  (oder die Box startet irgendein altes Video). Darum: denselben Song kurz danach neu öffnen. */
     static void boxJoined(final Context c) {
         if (!active || JblBox.waiting) return;
+        if (embed) {
+            // eigener Player kommt mit dem Ton-Wechsel klar; zur Sicherheit kurz danach "weiter" schicken
+            log(c, "Box kam dazu (eigener Player)");
+            mh.postDelayed(new Runnable() { public void run() { if (active && !awaitingOurs && embedState == 2) resumePlay(); } }, 2500);
+            return;
+        }
         long now = SystemClock.elapsedRealtime();
         if (JblBox.boxAtGo && now - JblBox.goAt < 6000) return;   // war schon beim Start verbunden
         final long at = awaitingOurs ? 0 : position();
@@ -232,6 +397,25 @@ public class MediaWatcher extends NotificationListenerService {
         if (!sameSongAgain) { fixTried = false; retryTried = false; stalls = 0; heardMs = 0; }
         curDur = 0;
         lastPos = -1;
+        if (embed) {
+            // Songs, die sich nicht einbetten lassen, überspringen (höchstens einmal durch die ganze Liste)
+            java.util.Set<String> no = noEmbed(c);
+            int guard = 0;
+            while (no.contains(id) && guard++ < queue.size()) {
+                pos++;
+                if (pos >= queue.size()) { if (albumTitle == null) Collections.shuffle(queue); pos = 0; }
+                id = queue.get(pos);
+            }
+            embedState = -9;
+            bufferingSince = 0;
+            playing = false;
+            wallBase = 0; wallStart = 0;
+            nudged = false;
+            lastTickAt = SystemClock.elapsedRealtime();
+            HomeWatcherService.embedLoad(id, startMs);
+            log(c, rapperName + ": Song " + (pos + 1) + "/" + queue.size() + " " + id + (startMs > 0 ? " ab " + startMs / 1000 + " s" : "") + (sameSongAgain ? " (neu geladen)" : ""));
+            return true;
+        }
         String url = "https://www.youtube.com/watch?v=" + id + (startMs >= 1000 ? "&t=" + startMs / 1000 + "s" : "");
         Intent v = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
         v.setPackage(ytPkg);
@@ -337,11 +521,19 @@ public class MediaWatcher extends NotificationListenerService {
 
     /** Nach einem Ton-Wechsel (Box kam dazu): YouTube anstupsen, damit es weiterspielt. */
     static void resumePlay() {
+        if (embed) { if (active) HomeWatcherService.embedCmd("play()"); return; }
         try { if (active && current != null) current.getTransportControls().play(); } catch (Exception ignored) { }
     }
 
     /** OK / ⏯ während der Anzeige: Pause bzw. weiter. */
     static void togglePause() {
+        if (embed) {
+            if (!active) return;
+            HomeWatcherService.embedCmd(playing ? "pause()" : "play()");
+            if (playing) { lastPos = position(); lastPosAt = SystemClock.elapsedRealtime(); }
+            playing = !playing;   // sofort anzeigen, der Player bestätigt gleich
+            return;
+        }
         try {
             if (current == null) return;
             if (playing) current.getTransportControls().pause();
@@ -353,6 +545,7 @@ public class MediaWatcher extends NotificationListenerService {
 
     /** Zurück-Taste: YouTube pausieren. */
     static void pauseYouTube() {
+        if (embed) { HomeWatcherService.embedCmd("pause()"); return; }
         try { if (current != null) current.getTransportControls().pause(); } catch (Exception ignored) { }
     }
 
@@ -371,6 +564,7 @@ public class MediaWatcher extends NotificationListenerService {
         @Override
         public void run() {
             h.postDelayed(this, 400);
+            if (active && embed) return;   // eigener Player: eigene Überwachung (embedCheck)
             // manche Apps melden die Position nur auf Nachfrage
             try { if (active && current != null) applyState(current.getPlaybackState()); } catch (Exception ignored) { }
             long since = SystemClock.elapsedRealtime() - launchedAt;
@@ -524,7 +718,7 @@ public class MediaWatcher extends NotificationListenerService {
     }
 
     void onTrack(MediaMetadata m) {
-        if (!active || m == null) return;
+        if (!active || m == null || embed) return;
         String t = m.getString(MediaMetadata.METADATA_KEY_TITLE);
         if (t == null || t.isEmpty()) return;
         String artist = m.getString(MediaMetadata.METADATA_KEY_ARTIST);

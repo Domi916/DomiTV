@@ -65,6 +65,29 @@ public class HomeWatcherService extends AccessibilityService {
         return Admin.lock(c);
     }
 
+    // ---------- eigener Player (liegt in der Songtext-Anzeige) ----------
+    static void embedLoad(final String id, final long startMs) {
+        final HomeWatcherService s = instance;
+        if (s == null) return;
+        s.h.post(new Runnable() { public void run() {
+            if (s.overlay == null) s.overlay = new LyricsOverlay(s);
+            s.overlay.loadVideo(id, startMs);
+        } });
+    }
+
+    static void embedCmd(final String js) {
+        final HomeWatcherService s = instance;
+        if (s == null) return;
+        s.h.post(new Runnable() { public void run() { if (s.overlay != null) s.overlay.playerCmd(js); } });
+    }
+
+    static void embedClose() {
+        final HomeWatcherService s = instance;
+        if (s == null) return;
+        if (Looper.myLooper() == Looper.getMainLooper()) { if (s.overlay != null) s.overlay.closePlayer(); return; }
+        s.h.post(new Runnable() { public void run() { if (s.overlay != null) s.overlay.closePlayer(); } });
+    }
+
     static void overlayStatus(final String text) {
         final HomeWatcherService s = instance;
         if (s == null) return;
@@ -123,6 +146,12 @@ public class HomeWatcherService extends AccessibilityService {
             if ("hide".equals(t)) { overlay.hide(); return; }
             if ("wait".equals(t)) { overlay.setWaiting(true); return; }
             if ("nowait".equals(t)) { overlay.setWaiting(false); return; }
+            if ("embed".equals(t)) {
+                java.util.List<String> ids = new java.util.ArrayList<>(java.util.Arrays.asList(i.getStringExtra("ids").split(",")));
+                MediaWatcher.startList(HomeWatcherService.this, "com.google.android.youtube.tv", "daily", ids);
+                return;
+            }
+            if ("stop".equals(t)) { MediaWatcher.stop(); return; }
             MediaWatcher.appCtx = getApplicationContext();
             MediaWatcher.active = true;
             MediaWatcher.rapperIndex = r;
@@ -296,7 +325,7 @@ public class HomeWatcherService extends AccessibilityService {
             if (e.getAction() == android.view.KeyEvent.ACTION_UP) MediaWatcher.skip(this);
             return true;
         }
-        boolean overlayOn = MediaWatcher.active && overlay != null && overlay.mode != LyricsOverlay.VIDEO;
+        boolean overlayOn = MediaWatcher.active && overlay != null && (overlay.mode != LyricsOverlay.VIDEO || MediaWatcher.embed);
         // YouTube wartet auf eine Eingabe (Profil-Auswahl o. ä.): Tasten an YouTube durchlassen, nur ↩ und ⏩ bleiben bei uns
         if (overlayOn && overlay.waiting && k != android.view.KeyEvent.KEYCODE_BACK
                 && k != android.view.KeyEvent.KEYCODE_MEDIA_FAST_FORWARD && k != android.view.KeyEvent.KEYCODE_MEDIA_NEXT) {

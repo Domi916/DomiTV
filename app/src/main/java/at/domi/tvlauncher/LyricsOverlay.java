@@ -102,7 +102,7 @@ final class LyricsOverlay {
         lyricClip.setPivotX(px(140));
         lyricClip.setPivotY(px(ANCHOR));
         lyricClip.setClipToOutline(!on);
-        float sc = on ? 1.22f : 1f;
+        float sc = on ? (player != null ? 1.1f : 1.22f) : 1f;
         lyricClip.animate().scaleX(sc).scaleY(sc).setDuration(d).setInterpolator(EASE).start();
     }
 
@@ -332,7 +332,7 @@ final class LyricsOverlay {
                             trackList.setOrientation(android.widget.LinearLayout.VERTICAL);
                             trackList.setBackground(Gfx.round(0xb3000000, (int) px(28)));
                             trackList.setPadding((int) px(26), (int) px(22), (int) px(26), (int) px(22));
-                            root.addView(trackList, at(1470, 190, 360, -2));
+                            root.addView(trackList, at(1470, player != null ? 410 : 190, 360, -2));
                         }
                         trackList.removeAllViews();
                         TextView h = text(15, "Bold", accent);
@@ -451,7 +451,44 @@ final class LyricsOverlay {
         zoom.start();
     }
 
+    // ---------------- eigener Player (Video klein oben rechts, Songtext daneben) ----------------
+    EmbedPlayer player;
+    static final float VX = 1420, VY = 160, VW = 400, VH = 225;
+
+    void loadVideo(String id, long startMs) {
+        if (root == null) build();
+        if (player == null) {
+            player = new EmbedPlayer(c);
+            root.addView(player.web, videoLp());
+            lyricBox.setLayoutParams(at(140, 0, 1220, -2));
+        }
+        player.load(id, startMs);
+        layoutVideo();
+    }
+
+    FrameLayout.LayoutParams videoLp() {
+        return mode == VIDEO ? new FrameLayout.LayoutParams(-1, -1) : at(VX, VY, VW, VH);
+    }
+
+    void layoutVideo() {
+        if (player == null) return;
+        player.web.setLayoutParams(videoLp());
+        player.web.setAlpha(1f);
+        player.web.bringToFront();
+    }
+
+    void playerCmd(String js) { if (player != null) player.js(js); }
+
+    void closePlayer() {
+        if (player == null) return;
+        try { root.removeView(player.web); } catch (Exception ignored) { }
+        player.destroy();
+        player = null;
+        if (lyricBox != null) lyricBox.setLayoutParams(at(140, 0, 1300, -2));
+    }
+
     void hide() {
+        closePlayer();
         if (waiting) setWaiting(false);
         ui.removeCallbacks(tick);
         if (big) { big = false; lyricClip.setScaleX(1f); lyricClip.setScaleY(1f); photo.setAlpha(1f);
@@ -481,7 +518,8 @@ final class LyricsOverlay {
     void applyMode(boolean announce) {
         if (root == null) return;
         root.animate().cancel();
-        root.animate().alpha(mode == VIDEO ? 0f : 1f).setDuration(400).start();
+        root.animate().alpha(mode == VIDEO && player == null ? 0f : 1f).setDuration(400).start();
+        layoutVideo();
         lyricClip.animate().alpha(mode == LYRICS ? 1f : 0f).setDuration(400).start();
         // Audio: Foto heller, Titel größer
         scrim.animate().alpha(mode == AUDIO ? 0.75f : 1f).setDuration(500).start();
