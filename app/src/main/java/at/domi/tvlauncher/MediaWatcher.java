@@ -229,7 +229,7 @@ public class MediaWatcher extends NotificationListenerService {
         prevTitle = sameSongAgain ? null : ourTitle;
         ourTitle = null;
         awaitingOurs = true;
-        if (!sameSongAgain) { fixTried = false; retryTried = false; }
+        if (!sameSongAgain) { fixTried = false; retryTried = false; stalls = 0; heardMs = 0; }
         curDur = 0;
         lastPos = -1;
         String url = "https://www.youtube.com/watch?v=" + id + (startMs >= 1000 ? "&t=" + startMs / 1000 + "s" : "");
@@ -305,7 +305,12 @@ public class MediaWatcher extends NotificationListenerService {
         trackAt = SystemClock.elapsedRealtime();
         wallBase = 0;
         wallStart = playing ? trackAt : 0;
+        silentMs = 0;
     }
+
+    /** Wirklich gehörte Zeit im aktuellen Song und wie lange schon kein Ton kommt, obwohl YouTube "spielt". */
+    static long heardMs = 0, silentMs = 0;
+    static int stalls = 0;
 
     static void applyState(PlaybackState s) {
         if (s == null) return;
@@ -421,6 +426,32 @@ public class MediaWatcher extends NotificationListenerService {
                     pos++;
                     HomeWatcherService.overlaySwitching();
                     play(MediaWatcher.this);
+                }
+            }
+            // Hänger erkennen: YouTube meldet "spielt", aber es kommt seit 7 s kein Ton -> Song an der gehörten Stelle neu öffnen
+            if (active && !awaitingOurs && playing && appCtx != null) {
+                boolean sound = false;
+                try { sound = ((AudioManager) appCtx.getSystemService(AUDIO_SERVICE)).isMusicActive(); } catch (Exception ignored) { }
+                if (sound) { heardMs += 400; silentMs = 0; }
+                else silentMs += 400;
+                if (silentMs >= 7000) {
+                    silentMs = 0;
+                    if (stalls < 2) {
+                        stalls++;
+                        long at = Math.max(0, heardMs - 4000);
+                        log(MediaWatcher.this, "Hänger: YouTube spielt, aber kein Ton (gehört " + heardMs / 1000 + " s) -> neu öffnen bei " + at / 1000 + " s");
+                        HomeWatcherService.overlayStatus("Hänger erkannt – lade neu …");
+                        heardMs = at;
+                        play(MediaWatcher.this, at, true);
+                        return;
+                    } else if (stalls == 2) {
+                        stalls++;
+                        log(MediaWatcher.this, "Song hängt immer wieder -> nächster Song");
+                        pos++;
+                        HomeWatcherService.overlaySwitching();
+                        play(MediaWatcher.this);
+                        return;
+                    }
                 }
             }
             if (!active || curDur <= 0 || !positionKnown() || !playing) return;
