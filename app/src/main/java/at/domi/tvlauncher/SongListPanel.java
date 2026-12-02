@@ -30,7 +30,7 @@ final class SongListPanel {
         this.a = a;
         this.favs = favs;
         root = new FrameLayout(a);
-        root.setBackgroundColor(0xf2050507);
+        root.setBackgroundColor(0xff050507);
         root.setClickable(true);
         load();
     }
