@@ -165,6 +165,13 @@ public class MainActivity extends Activity {
     RapCard[] moodCards = new RapCard[0];
     FrameLayout moodRow;
     View head6v;
+    // "Deine Musik": Favoriten, Nie wieder, YouTube-Music-Playlists
+    RapCard[] libCards = new RapCard[0];
+    final List<Object> libItems = new ArrayList<>();
+    FrameLayout libRow;
+    View head8v;
+    int lSel = 0;
+    SongListPanel songList;
     FrameLayout btnParty;
     Gfx.Icon icParty;
     int hypeIdx = -1;
@@ -529,7 +536,7 @@ public class MainActivity extends Activity {
         cont.setAlpha(0f);
         cont.setTranslationY(px(260));
         cont.setVisibility(View.INVISIBLE);
-        root.addView(cont, atD(96, 650, 1728, 2300));
+        root.addView(cont, atD(96, 650, 1728, 2600));
         LinearLayout head = new LinearLayout(this);
         head.setOrientation(LinearLayout.HORIZONTAL);
         head.setBaselineAligned(true);
@@ -638,6 +645,21 @@ public class MainActivity extends Activity {
             moodCards[i] = buildMoodCard(i);
             moodRow.addView(moodCards[i].view, atD(i * 430, 0, 400, 190));
         }
+        // --- Deine Musik ---
+        LinearLayout head8 = new LinearLayout(this);
+        head8.setOrientation(LinearLayout.HORIZONTAL);
+        head8.setBaselineAligned(true);
+        head8.addView(text("Deine Musik", 34, "Bold", TXT, -0.025f));
+        TextView sub8 = text("Favoriten, Nie wieder & deine YouTube-Music-Playlists", 22, "Medium", Gfx.a(TXT, 0.55f), 0);
+        LinearLayout.LayoutParams cl8 = new LinearLayout.LayoutParams(-2, -2);
+        cl8.leftMargin = px(18);
+        head8.addView(sub8, cl8);
+        cont.addView(head8, atD(0, 2150, -2, -2));
+        head8v = head8;
+        libRow = new FrameLayout(this);
+        libRow.setClipChildren(false);
+        cont.addView(libRow, atD(0, 2220, 40000, 260));
+        buildLibRow();
         // --- Neue Songs ---
         LinearLayout head7 = new LinearLayout(this);
         head7.setOrientation(LinearLayout.HORIZONTAL);
@@ -1314,6 +1336,12 @@ public class MainActivity extends Activity {
         for (int i = 0; i < albumCards.length; i++) focusRap(albumCards[i], "alb".equals(zone) && i == aSel, anim);
         for (int i = 0; i < sngCards.length; i++) focusRap(sngCards[i], "sng".equals(zone) && i == sSel, anim);
         for (int i = 0; i < moodCards.length; i++) focusRap(moodCards[i], "mood".equals(zone) && i == mSel, anim);
+        for (int i = 0; i < libCards.length; i++) focusRap(libCards[i], "lib".equals(zone) && i == lSel, anim);
+        if (libRow != null) {
+            float lx = -Math.max(0, lSel - 3) * 430;
+            mv(libRow, anim, 500).translationX(px(lx));
+            if (!anim) libRow.setTranslationX(px(lx));
+        }
         for (int i = 0; i < newCards.length; i++) focusRap(newCards[i], "new".equals(zone) && i == nSel, anim);
         float nx = -Math.max(0, nSel - 5) * 236;
         mv(newRow, anim, 500).translationX(px(nx));
@@ -1569,10 +1597,10 @@ public class MainActivity extends Activity {
 
     String shownMode = "";
 
-    static boolean isRapZone(String z) { return "rap".equals(z) || "rap2".equals(z) || "alb".equals(z) || "sng".equals(z) || "mood".equals(z) || "new".equals(z); }
+    static boolean isRapZone(String z) { return "rap".equals(z) || "rap2".equals(z) || "alb".equals(z) || "sng".equals(z) || "mood".equals(z) || "new".equals(z) || "lib".equals(z); }
 
     /** Reihen auf der Startseite von oben nach unten. */
-    static final String[] ROWS = {"cont", "rap", "new", "alb", "sng", "rap2", "mood"};
+    static final String[] ROWS = {"cont", "rap", "new", "alb", "sng", "rap2", "mood", "lib"};
 
     static int rowIndex(String z) {
         for (int i = 0; i < ROWS.length; i++) if (ROWS[i].equals(z)) return i;
@@ -1585,7 +1613,7 @@ public class MainActivity extends Activity {
         if (z.equals(shownMode) && anim) return;
         // Reihen, die oben aus dem Bild rutschen, ausblenden
         View[][] rows = {{contHead, cardsRow}, {head2v, rapRow}, {head7v, newRow}, {head4v, albumRow},
-                {head5v, sngRow}, {head3v, rapRow2}, {head6v, moodRow}};
+                {head5v, sngRow}, {head3v, rapRow2}, {head6v, moodRow}, {head8v, libRow}};
         int at = rowIndex(z);
         for (int i = 0; i < rows.length; i++)
             for (View v : rows[i])
@@ -2523,7 +2551,7 @@ public class MainActivity extends Activity {
         }
         if (k == null) return super.dispatchKeyEvent(e);
         // Gedrückt gehaltene Hoch/Runter-Taste auf der Startseite zählt nur einmal
-        boolean held = e.getRepeatCount() > 0 && ("up".equals(k) || "down".equals(k)) && quiz == null && wecker == null;
+        boolean held = e.getRepeatCount() > 0 && ("up".equals(k) || "down".equals(k)) && quiz == null && wecker == null && songList == null;
         if (e.getAction() == KeyEvent.ACTION_DOWN && !held) key(k);
         return true; // Zurück schließt den Startbildschirm nie
     }
@@ -2533,6 +2561,7 @@ public class MainActivity extends Activity {
         if (saverOn) { hideSaver(true); return; }
         if (quiz != null) { quiz.key(k); return; }
         if (wecker != null) { wecker.key(k); return; }
+        if (songList != null) { songList.key(k); return; }
         if (launching) return;
         if (introRunning()) { skipIntro(); return; }
         int n = APPS.length;
@@ -2621,8 +2650,15 @@ public class MainActivity extends Activity {
             if ("left".equals(k)) mSel = Math.max(0, mSel - 1);
             else if ("right".equals(k)) mSel = Math.min(moodCards.length - 1, mSel + 1);
             else if ("up".equals(k)) { zone = "rap2"; if (rSel < Rapper.OWN) rSel = Rapper.OWN; }
+            else if ("down".equals(k) && libCards.length > 0) { zone = "lib"; lSel = Math.min(lSel, libCards.length - 1); }
             else if ("back".equals(k)) zone = "apps";
             else if ("ok".equals(k)) openMood(mSel, moodCards[mSel].view);
+        } else if ("lib".equals(zone)) {
+            if ("left".equals(k)) lSel = Math.max(0, lSel - 1);
+            else if ("right".equals(k)) lSel = Math.min(libCards.length - 1, lSel + 1);
+            else if ("up".equals(k)) zone = "mood";
+            else if ("back".equals(k)) zone = "apps";
+            else if ("ok".equals(k) && lSel < libItems.size()) { openLib(lSel); return; }
         } else if ("top".equals(zone)) {
             if ("left".equals(k)) tSel = Math.max(0, tSel - 1);
             else if ("right".equals(k)) tSel = Math.min(4, tSel + 1);
@@ -2834,6 +2870,9 @@ public class MainActivity extends Activity {
         new Thread(new Runnable() {
             public void run() {
                 boolean yt = YtmSync.run(getApplicationContext());
+                Playlists.get(getApplicationContext());
+                Playlists.refresh(getApplicationContext());
+                ui.post(new Runnable() { public void run() { if (!launching) { buildLibRow(); applyAll(false); } } });
                 Stats.compute(getApplicationContext());
                 ui.post(new Runnable() { public void run() { showStats(); if (shownRapper >= 0) profile(shownRapper); } });
                 final boolean changed = Drops.refresh(getApplicationContext()) | Releases.refresh(getApplicationContext()) | yt;
@@ -2844,6 +2883,120 @@ public class MainActivity extends Activity {
                 });
             }
         }).start();
+    }
+
+    // ---------- Deine Musik ----------
+    static final int[][] PL_COLORS = {{0xff4fc3ff, 0xff071a2a}, {0xffb388ff, 0xff160b2a}, {0xff69f0ae, 0xff06210f},
+            {0xffffd740, 0xff241c02}, {0xffff6e40, 0xff2a0c04}, {0xff40c4ff, 0xff04202a}, {0xffea80fc, 0xff250728}};
+
+    void buildLibRow() {
+        if (libRow == null) return;
+        libRow.removeAllViews();
+        libItems.clear();
+        libItems.add("fav");
+        libItems.add("blk");
+        List<Playlists.PL> pls = Playlists.lists;   // erst wenn im Hintergrund geladen
+        if (pls != null) libItems.addAll(pls);
+        libCards = new RapCard[libItems.size()];
+        for (int i = 0; i < libItems.size(); i++) {
+            Object o = libItems.get(i);
+            RapCard rc;
+            if ("fav".equals(o)) rc = buildTileCard("FAVORITEN", "♥ Favoriten", Library.favorites(this).size() + " Songs · anschauen & abspielen", 0xffff5c8a, 0xff2a0712);
+            else if ("blk".equals(o)) rc = buildTileCard("GESPERRT", "Nie wieder", Library.blocked(this).size() + " Songs · wieder erlauben", 0xffff9f43, 0xff2a1604);
+            else {
+                Playlists.PL p = (Playlists.PL) o;
+                int[] col = PL_COLORS[(p.title.hashCode() & 0x7fffffff) % PL_COLORS.length];
+                rc = buildTileCard("PLAYLIST", p.title, p.tracks.size() + " Songs · YouTube Music", col[0], col[1]);
+            }
+            libCards[i] = rc;
+            libRow.addView(rc.view, atD(i * 430, 0, 400, 190));
+        }
+        if (lSel >= libCards.length) lSel = Math.max(0, libCards.length - 1);
+    }
+
+    RapCard buildTileCard(String kicker, String title, String subText, int c1, int c2) {
+        RapCard rc = new RapCard();
+        FrameLayout f = new FrameLayout(this);
+        final float rad = px(28);
+        f.setOutlineProvider(new ViewOutlineProvider() {
+            @Override
+            public void getOutline(View v, Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), rad); }
+        });
+        f.setClipToOutline(true);
+        GradientDrawable base = Gfx.grad(GradientDrawable.Orientation.TL_BR, new int[]{c2, 0xff08080b}, rad);
+        GradientDrawable g1 = new GradientDrawable();
+        g1.setGradientType(GradientDrawable.RADIAL_GRADIENT);
+        g1.setColors(new int[]{Gfx.a(c1, 0.8f), 0});
+        g1.setGradientCenter(0.9f, 0.1f);
+        g1.setGradientRadius(px(280));
+        GradientDrawable gloss = Gfx.grad(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{Gfx.w(0.14f), Gfx.w(0), Gfx.w(0)}, rad);
+        f.setBackground(new LayerDrawable(new Drawable[]{base, g1, gloss}));
+        f.addView(text(kicker, 14, "Bold", Gfx.w(0.7f), 0.28f), atD(22, 22, -2, -2));
+        TextView nm = text(title, title.length() > 14 ? 30 : 38, "Black", Color.WHITE, -0.02f);
+        nm.setSingleLine(true);
+        nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        FrameLayout.LayoutParams nl = new FrameLayout.LayoutParams(px(356), -2);
+        nl.gravity = Gravity.BOTTOM | Gravity.START;
+        nl.leftMargin = px(22);
+        nl.bottomMargin = px(48);
+        f.addView(nm, nl);
+        TextView sub = text(subText, 16, "Medium", Gfx.w(0.72f), 0);
+        sub.setSingleLine(true);
+        FrameLayout.LayoutParams sl = new FrameLayout.LayoutParams(-2, -2);
+        sl.gravity = Gravity.BOTTOM | Gravity.START;
+        sl.leftMargin = px(22);
+        sl.bottomMargin = px(22);
+        f.addView(sub, sl);
+        FrameLayout play = new FrameLayout(this);
+        play.setBackground(Gfx.round(c1, px(25)));
+        Gfx.Icon pi = new Gfx.Icon(this, Gfx.Icon.PLAY);
+        pi.setColor(Color.WHITE);
+        FrameLayout.LayoutParams pl = new FrameLayout.LayoutParams(px(22), px(22));
+        pl.gravity = Gravity.CENTER;
+        pl.leftMargin = px(3);
+        play.addView(pi, pl);
+        play.setAlpha(0f);
+        f.addView(play, atD(400 - 20 - 50, 18, 50, 50));
+        View ring = new View(this);
+        GradientDrawable rg = Gfx.round(Color.TRANSPARENT, rad);
+        rg.setStroke(Math.max(2, px(3)), Gfx.w(0.95f));
+        ring.setBackground(rg);
+        ring.setAlpha(0f);
+        f.addView(ring, new FrameLayout.LayoutParams(-1, -1));
+        f.setAlpha(0.62f);
+        f.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        rc.view = f;
+        rc.ring = ring;
+        rc.play = play;
+        return rc;
+    }
+
+    void openLib(int i) {
+        Object o = libItems.get(i);
+        if ("fav".equals(o) || "blk".equals(o)) {
+            songList = new SongListPanel(this, "fav".equals(o));
+            songList.open(root);
+            return;
+        }
+        openPlaylist((Playlists.PL) o, libCards[i].view);
+    }
+
+    void openPlaylist(final Playlists.PL p, View src) {
+        if (launching) return;
+        int[] col = PL_COLORS[(p.title.hashCode() & 0x7fffffff) % PL_COLORS.length];
+        hypeIdx = -2;
+        hypeName = p.title;
+        hypeSub = "PLAYLIST  ·  " + p.tracks.size() + " SONGS";
+        hypeColor = col[0];
+        launchFx(src, col[0], col[1], p.title, new Callable<Boolean>() {
+            public Boolean call() {
+                AppDef yt = AppDef.byId("youtube");
+                if (yt == null || yt.pkg == null) { showToast("YouTube nicht gefunden"); return false; }
+                MediaWatcher.startPlaylist(MainActivity.this, yt.pkg, p.title, p.ids());
+                overridePendingTransition(0, 0);
+                return true;
+            }
+        });
     }
 
     /** Tagesmix starten (mit Hype-Intro). */
@@ -3167,6 +3320,7 @@ public class MainActivity extends Activity {
         super.onResume();
         // Zurück in Domi TV: Rapper-Mix ist vorbei, JBL-Box wieder trennen (außer per Box-Knopf verbunden)
         MediaWatcher.stop();
+        if (libRow != null && songList == null) { buildLibRow(); applyAll(false); }
         if (!JblBox.manual) {
             JblBox.wanted = false;
             JblBox.disconnect(this);

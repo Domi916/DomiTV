@@ -30,6 +30,12 @@ adb shell input keyevent 20; sleep 1.5; shot 08e_rap2
 adb shell input keyevent 21; sleep 1.0; shot 08f_rap2b
 adb shell input keyevent 20; sleep 1.5; shot 08m_mood
 adb shell input keyevent 22; sleep 1.0; shot 08n_mood2
+adb shell input keyevent 20; sleep 1.5; shot 08q_lib
+adb shell input keyevent 23; sleep 1.5; shot 08r_favlist
+adb shell input keyevent 4; sleep 1.0
+adb shell input keyevent 22; sleep 0.6; adb shell input keyevent 23; sleep 1.5; shot 08s_blocklist
+adb shell input keyevent 4; sleep 1.0
+adb shell input keyevent 21; sleep 0.5; adb shell input keyevent 19; sleep 1.0
 adb shell input keyevent 19; sleep 1.2
 adb shell input keyevent 19; sleep 1.2; shot 08g_back_sng
 adb shell input keyevent 4; sleep 1.5

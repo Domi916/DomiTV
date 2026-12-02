@@ -72,6 +72,12 @@ final class Library {
         p(c).edit().putStringSet("blocked", s).apply();
     }
 
+    static void unblock(Context c, String id) {
+        Set<String> s = blocked(c);
+        s.remove(id);
+        p(c).edit().putStringSet("blocked", s).apply();
+    }
+
     // ---------------- Neu erschienen ----------------
     /**
      * Vergleicht die Songlisten deiner Rapper mit dem, was die App schon kannte.

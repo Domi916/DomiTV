@@ -116,6 +116,42 @@ def main():
     data["days"] = {k: v for k, v in sorted(data["days"].items()) if k >= cut}
     json.dump(data, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
     print("YouTube Music:", added, "neue Songs deiner Rapper")
+    try:
+        export_playlists(yt)
+    except Exception as e:
+        print("YouTube Music: Playlists fehlgeschlagen –", repr(e)[:200])
+
+
+PL_OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "app", "src", "main", "assets", "playlists.json")
+
+
+def export_playlists(yt):
+    """Deine YouTube-Music-Playlists (Name + Songs) für die Reihe "Deine Musik" in Domi TV."""
+    lists = yt.get_library_playlists(limit=60) or []
+    out = []
+    for pl in lists[:40]:
+        pid = pl.get("playlistId")
+        if not pid or pid in ("SE",):          # "Später ansehen"/Folgen überspringen
+            continue
+        try:
+            full = yt.get_playlist(pid, limit=500)
+        except Exception as e:
+            print("  Playlist", pl.get("title"), "fehlgeschlagen:", repr(e)[:80])
+            continue
+        tracks = []
+        for t in full.get("tracks") or []:
+            vid = t.get("videoId")
+            if not vid or t.get("isAvailable") is False:
+                continue
+            artist = ", ".join(a.get("name", "") for a in (t.get("artists") or []) if a.get("name"))
+            tracks.append([vid, t.get("title") or "", artist])
+        if len(tracks) < 2:
+            continue
+        thumbs = pl.get("thumbnails") or full.get("thumbnails") or []
+        out.append({"id": pid, "title": pl.get("title") or full.get("title") or "Playlist",
+                    "thumb": thumbs[-1]["url"] if thumbs else "", "tracks": tracks})
+    json.dump({"lists": out}, open(PL_OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+    print("YouTube Music:", len(out), "Playlists gespeichert")
 
 
 if __name__ == "__main__":

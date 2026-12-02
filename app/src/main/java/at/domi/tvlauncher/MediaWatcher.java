@@ -58,14 +58,27 @@ public class MediaWatcher extends NotificationListenerService {
     /** Stimmungs-Shuffle (Rage / Chill / …): Songs aller Rapper, Schlüssel aus Moods.KEYS. */
     static String mood = null;
 
+    /** Name der YouTube-Music-Playlist, die gerade läuft (sonst null). */
+    static String listName = null;
+
+    /** Eine deiner YouTube-Music-Playlists (gemischt). */
+    static void startPlaylist(Context c, String pkg, String name, List<String> ids) {
+        albumTitle = null;
+        mood = null;
+        listName = name;
+        startQueue(c, pkg, Rapper.FAV, new ArrayList<>(ids), true, null);
+    }
+
     /** Eigene Songliste (z. B. Tagesmix) mit Namen aus Moods.KEYS spielen. */
     static void startList(Context c, String pkg, String key, List<String> list) {
+        listName = null;
         albumTitle = null;
         mood = key;
         startQueue(c, pkg, Rapper.FAV, list, false, null);
     }
 
     static void startMood(Context c, String pkg, String key) {
+        listName = null;
         albumTitle = null;
         mood = key;
         startQueue(c, pkg, Rapper.FAV, Moods.songs(c, key), true, null);
@@ -86,6 +99,7 @@ public class MediaWatcher extends NotificationListenerService {
     }
 
     static void startAlbum(Context c, String pkg, int index, List<String> tracks, String title) {
+        listName = null;
         mood = null;
         albumTitle = title;
         startQueue(c, pkg, index, new ArrayList<>(tracks), false, null);
@@ -93,6 +107,7 @@ public class MediaWatcher extends NotificationListenerService {
 
     /** firstId: dieser Song zuerst (z. B. "Neu erschienen"), danach gemischt. */
     static void start(Context c, String pkg, int index, String firstId) {
+        listName = null;
         albumTitle = null;
         mood = null;
         startQueue(c, pkg, index, Rapper.LIST[index].songs(c), true, firstId);
@@ -833,6 +848,7 @@ public class MediaWatcher extends NotificationListenerService {
 
     /** Nennt der Titel einen unserer Rapper, der in der laufenden Auswahl gar nicht vorkommt? */
     static boolean otherRapper(String t, String artist, String author) {
+        if (listName != null) return false;
         for (String mem : members) {
             String n = norm(mem);
             if (hasWord(t, n) || hasWord(artist, n) || hasWord(author, n)) return false;
@@ -847,6 +863,12 @@ public class MediaWatcher extends NotificationListenerService {
     }
 
     static java.util.Map<String, String> titles;
+
+    /** Titel eines Songs aus einer Playlist bekannt machen (falls er nicht schon bekannt ist). */
+    static synchronized void addTitle(Context c, String id, String value) {
+        java.util.Map<String, String> t = titles(c);
+        if (!t.containsKey(id)) t.put(id, value);
+    }
 
     /** Titel aller bekannten Songs (Video-ID -> "Titel\0Rapper"). */
     static synchronized java.util.Map<String, String> titles(Context c) {
