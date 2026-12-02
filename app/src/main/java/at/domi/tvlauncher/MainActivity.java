@@ -2465,8 +2465,16 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Wirklich gerade vom Wecker gestartet? (Android hebt den Start-Auftrag auf und liefert ihn nach einem
+     *  Neustart von Domi TV nochmal – ohne diese Prüfung ging dann "von selbst" der Tagesmix an.) */
+    static boolean weckerNow(Intent i) {
+        if (i == null || !i.getBooleanExtra("wecker", false)) return false;
+        long at = i.getLongExtra("weckerAt", 0);
+        return Math.abs(System.currentTimeMillis() - at) < 3 * 60000L;
+    }
+
     void endIntro() {
-        if (getIntent() != null && getIntent().getBooleanExtra("wecker", false)) {
+        if (weckerNow(getIntent())) {
             getIntent().removeExtra("wecker");
             ui.postDelayed(new Runnable() { public void run() { openDaily(root); } }, 1500);
         }
@@ -3220,7 +3228,7 @@ public class MainActivity extends Activity {
         super.onNewIntent(intent);
         setIntent(intent);
         // Musik-Wecker hat geklingelt -> Tagesmix
-        if (intent.getBooleanExtra("wecker", false)) {
+        if (weckerNow(intent)) {
             intent.removeExtra("wecker");
             ui.postDelayed(new Runnable() { public void run() { openDaily(root); } }, 2500);
         }

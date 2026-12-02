@@ -142,8 +142,12 @@ final class JblBox {
         };
         final Runnable goNow = new Runnable() { public void run() { main.post(go); } };
         main.postDelayed(go, 17000); // Sicherheit: spätestens dann ohne Box weiter
+        // meldet sich Bluetooth gar nicht (z. B. kein Bluetooth-Dienst), nicht 17 s warten
+        final boolean[] gotProxy = {false};
+        main.postDelayed(new Runnable() { public void run() { if (!gotProxy[0]) go.run(); } }, 3000);
         withA2dp(ctx, false, new WithProxy() {
             public void run(BluetoothAdapter bt, final BluetoothProfile proxy) {
+                gotProxy[0] = true;
                 final BluetoothDevice target = bondedBox(bt);
                 if (target == null) { goNow.run(); return; }
                 if (proxy.getConnectedDevices().contains(target)) {

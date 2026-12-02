@@ -291,7 +291,7 @@ public class MediaWatcher extends NotificationListenerService {
             long now = SystemClock.elapsedRealtime();
             long since = now - launchedAt;
             // beim Laden anzeigen, was gerade passiert (hilft beim Fehlersuchen)
-            if (awaitingOurs && since > 3000 && now - statusAt > 1500) {
+            if (awaitingOurs && !JblBox.waiting && embedStartAt > 0 && since > 3000 && now - statusAt > 1500) {
                 statusAt = now;
                 HomeWatcherService.overlayStatus("Lädt …  ·  " + phase() + "  ·  " + since / 1000 + " s");
             }

@@ -102,6 +102,7 @@ public class Wecker extends BroadcastReceiver {
                 Intent i = new Intent(app, MainActivity.class);
                 i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
                 i.putExtra("wecker", true);
+                i.putExtra("weckerAt", System.currentTimeMillis());
                 app.startActivity(i);
             }
         }, wakeAt + 2500);
