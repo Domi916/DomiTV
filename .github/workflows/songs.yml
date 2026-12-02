@@ -36,6 +36,10 @@ jobs:
         env:
           YTM_HEADERS: ${{ secrets.YTM_HEADERS }}
         run: python3 tools/ytm.py
+      - name: Künstler-Katalog (Suche)
+        env:
+          YTM_HEADERS: ${{ secrets.YTM_HEADERS }}
+        run: python3 tools/catalog.py
       - name: Speichern und neu bauen
         env:
           GH_TOKEN: ${{ github.token }}
@@ -43,7 +47,7 @@ jobs:
           git config user.name "Domi TV Bot"
           git config user.email "bot@users.noreply.github.com"
           git add -A app/src/main/assets/songs app/src/main/assets/albums app/src/main/assets/covers \
-                     app/src/main/assets/moods.json app/src/main/assets/drops.json app/src/main/assets/releases.json app/src/main/assets/ytm.json app/src/main/assets/playlists.json tools/mood_cache.json tools/leaks_cache.json tools/unreleased_cache.json
+                     app/src/main/assets/moods.json app/src/main/assets/drops.json app/src/main/assets/releases.json app/src/main/assets/ytm.json app/src/main/assets/playlists.json tools/mood_cache.json tools/leaks_cache.json tools/unreleased_cache.json app/src/main/assets/catalog.json tools/catalog_cache.json tools/artist_seeds.json
           if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
           BUILD=1
           # ytm.json, drops.json und releases.json holt die App selbst aus dem Netz -> dafür kein neues Update bauen

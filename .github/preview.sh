@@ -20,6 +20,12 @@ adb shell input keyevent 20; sleep 1.5; shot 08_down
 adb shell input keyevent 20; sleep 1.8; shot 08b_rap
 adb shell input keyevent 22; sleep 1.2; shot 08c_rap2
 adb shell input keyevent 22; adb shell input keyevent 22; adb shell input keyevent 22; sleep 1.4; shot 08d_rap5
+for i in 1 2 3 4; do adb shell input keyevent 22; sleep 0.3; done; sleep 1.4; shot 08t_searchcard
+adb shell input keyevent 23; sleep 1.5; shot 08u_search
+for i in 1 2 3 4 5 6 7 8 9 10; do adb shell input keyevent 22; done; adb shell input keyevent 23; sleep 0.3
+adb shell input keyevent 21; adb shell input keyevent 21; adb shell input keyevent 21; adb shell input keyevent 21; adb shell input keyevent 21; adb shell input keyevent 21; adb shell input keyevent 23; sleep 1.0; shot 08v_search_ke
+adb shell input keyevent 4; sleep 1.0
+for i in 1 2 3 4; do adb shell input keyevent 21; sleep 0.3; done; sleep 1.0
 adb shell input keyevent 20; sleep 1.5; shot 08q_neu
 adb shell input keyevent 22; adb shell input keyevent 22; sleep 1.2; shot 08r_neu3
 adb shell input keyevent 20; sleep 1.5; shot 08h_alb

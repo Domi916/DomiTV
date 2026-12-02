@@ -262,7 +262,8 @@ final class LyricsOverlay {
         accent = r.c1;
         int mi = MediaWatcher.mood != null ? Moods.index(MediaWatcher.mood) : -1;
         if (mi >= 0) accent = Moods.C1[mi];
-        label.setText(MediaWatcher.listName != null ? "PLAYLIST  ·  " + MediaWatcher.listName.toUpperCase(Locale.ROOT)
+        label.setText(MediaWatcher.listName != null ? (MediaWatcher.listIsArtist ? MediaWatcher.listName.toUpperCase(Locale.ROOT) + "  ·  SHUFFLE"
+                        : "PLAYLIST  ·  " + MediaWatcher.listName.toUpperCase(Locale.ROOT))
                 : mi >= 0 ? "STIMMUNG  ·  " + Moods.LABEL[mi].toUpperCase(Locale.ROOT)
                 : MediaWatcher.albumTitle != null
                 ? r.name.toUpperCase(Locale.ROOT) + "  ·  " + MediaWatcher.albumTitle.toUpperCase(Locale.ROOT)
@@ -648,7 +649,7 @@ final class LyricsOverlay {
             boolean ours = false;
             for (String m : r.members()) if (m.equals(who) && (MediaWatcher.hasWord(ytTitle, MediaWatcher.norm(m)) || MediaWatcher.hasWord(ytArtist, MediaWatcher.norm(m)))) ours = true;
             if (!ours && ytArtist != null && !ytArtist.isEmpty()) who = ytArtist;
-            label.setText(who.toUpperCase(Locale.ROOT) + "  ·  " + MediaWatcher.listName.toUpperCase(Locale.ROOT));
+            label.setText(who.toUpperCase(Locale.ROOT) + "  ·  " + (MediaWatcher.listIsArtist ? "SHUFFLE" : MediaWatcher.listName.toUpperCase(Locale.ROOT)));
             int ri = -1;
             for (int i = 0; i < Rapper.LIST.length; i++) if (!Rapper.LIST[i].isSpecial() && Rapper.LIST[i].name.equalsIgnoreCase(who)) ri = i;
             photoFor(ri);

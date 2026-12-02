@@ -57,6 +57,49 @@ def own_history(yt):
     return out
 
 
+def make_client():
+    """YTMusic mit deinem Login (Secret YTM_HEADERS), sonst None."""
+    raw = os.environ.get("YTM_HEADERS", "")
+    if not raw.strip():
+        return None
+    h = headers_from(raw)
+    if "cookie" not in h:
+        return None
+    from ytmusicapi import YTMusic
+    auth = {
+        "accept": "*/*",
+        "accept-language": h.get("accept-language", "en-US,en;q=0.9"),
+        "content-type": "application/json",
+        "cookie": h["cookie"],
+        "origin": "https://music.youtube.com",
+        "x-origin": "https://music.youtube.com",
+        "user-agent": h.get("user-agent", "Mozilla/5.0"),
+        "x-goog-authuser": h.get("x-goog-authuser", "0"),
+        "authorization": h.get("authorization", "SAPISIDHASH 0_0"),
+    }
+    path = "/tmp/ytm_browser.json"
+    json.dump(auth, open(path, "w"))
+    return YTMusic(path)
+
+
+SEEDS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "artist_seeds.json")
+
+
+def remember_artists(hist):
+    """Welche Künstler du hörst (für die Künstler-Suche in Domi TV)."""
+    seeds = json.load(open(SEEDS)) if os.path.exists(SEEDS) else {}
+    seen = set()
+    for it in hist:
+        if not it.get("videoId") or it["videoId"] in seen:
+            continue
+        seen.add(it["videoId"])
+        for ar in it.get("artists") or []:
+            n = (ar.get("name") or "").strip()
+            if n and len(n) < 60:
+                seeds[n] = seeds.get(n, 0) + 1
+    json.dump(seeds, open(SEEDS, "w"), ensure_ascii=False, indent=0)
+
+
 def main():
     raw = os.environ.get("YTM_HEADERS", "")
     if not raw.strip():
@@ -90,6 +133,10 @@ def main():
         print("YouTube Music: get_history fehlgeschlagen (", repr(e)[:80], ") – lese Verlauf selbst")
         hist = own_history(yt)
     print("YouTube Music: Verlauf", len(hist), "Einträge")
+    try:
+        remember_artists(hist)
+    except Exception as e:
+        print("YouTube Music: Künstler merken fehlgeschlagen –", repr(e)[:100])
 
     today = datetime.date.today()
     day_of = {"today": today, "yesterday": today - datetime.timedelta(days=1)}

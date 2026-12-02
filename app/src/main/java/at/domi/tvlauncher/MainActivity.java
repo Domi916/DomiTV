@@ -172,6 +172,10 @@ public class MainActivity extends Activity {
     View head8v;
     int lSel = 0;
     SongListPanel songList;
+    // Künstler-Suche (Karte am Ende von "Deine Rapper")
+    SearchPanel search;
+    RapCard searchCard;
+    boolean searchSel = false;
     FrameLayout btnParty;
     Gfx.Icon icParty;
     int hypeIdx = -1;
@@ -567,6 +571,8 @@ public class MainActivity extends Activity {
             rapCards[r] = buildRapCard(RAP[r]);
             rapRow.addView(rapCards[r].view, atD(r * 348, 0, 320, 190));
         }
+        searchCard = buildSearchCard();
+        rapRow.addView(searchCard.view, atD(Rapper.OWN * 348, 0, 320, 190));
         LinearLayout head3 = new LinearLayout(this);
         head3.setOrientation(LinearLayout.HORIZONTAL);
         head3.setBaselineAligned(true);
@@ -1332,7 +1338,9 @@ public class MainActivity extends Activity {
         showHero(sel, anim);
         for (int i = 0; i < slots.length; i++) focusSlot(i, "apps".equals(zone) && i == sel, anim);
         for (int i = 0; i < cards.size(); i++) focusCard(cards.get(i), "cont".equals(zone) && i == cSel, anim);
-        for (int i = 0; i < rapCards.length; i++) focusRap(rapCards[i], ("rap".equals(zone) || "rap2".equals(zone)) && i == rSel, anim);
+        boolean onSearch = "rap".equals(zone) && searchSel;
+        for (int i = 0; i < rapCards.length; i++) focusRap(rapCards[i], ("rap".equals(zone) || "rap2".equals(zone)) && i == rSel && !onSearch, anim);
+        if (searchCard != null) focusRap(searchCard, onSearch, anim);
         for (int i = 0; i < albumCards.length; i++) focusRap(albumCards[i], "alb".equals(zone) && i == aSel, anim);
         for (int i = 0; i < sngCards.length; i++) focusRap(sngCards[i], "sng".equals(zone) && i == sSel, anim);
         for (int i = 0; i < moodCards.length; i++) focusRap(moodCards[i], "mood".equals(zone) && i == mSel, anim);
@@ -1382,7 +1390,7 @@ public class MainActivity extends Activity {
         float cx = -Math.max(0, cSel - 3) * 436;
         mv(cardsRow, anim, 500).translationX(px(cx));
         if (!anim) cardsRow.setTranslationX(px(cx));
-        float rx = "rap".equals(zone) ? -Math.max(0, rSel - 4) * 348 : 0;
+        float rx = "rap".equals(zone) ? -Math.max(0, (searchSel ? Rapper.OWN : rSel) - 4) * 348 : 0;
         float ax = "alb".equals(zone) ? -Math.max(0, aSel - 5) * 236 : 0;
         mv(albumRow, anim, 500).translationX(px(ax));
         if (!anim) albumRow.setTranslationX(px(ax));
@@ -2551,7 +2559,7 @@ public class MainActivity extends Activity {
         }
         if (k == null) return super.dispatchKeyEvent(e);
         // Gedrückt gehaltene Hoch/Runter-Taste auf der Startseite zählt nur einmal
-        boolean held = e.getRepeatCount() > 0 && ("up".equals(k) || "down".equals(k)) && quiz == null && wecker == null && songList == null;
+        boolean held = e.getRepeatCount() > 0 && ("up".equals(k) || "down".equals(k)) && quiz == null && wecker == null && songList == null && search == null;
         if (e.getAction() == KeyEvent.ACTION_DOWN && !held) key(k);
         return true; // Zurück schließt den Startbildschirm nie
     }
@@ -2562,6 +2570,7 @@ public class MainActivity extends Activity {
         if (quiz != null) { quiz.key(k); return; }
         if (wecker != null) { wecker.key(k); return; }
         if (songList != null) { songList.key(k); return; }
+        if (search != null) { search.key(k); return; }
         if (launching) return;
         if (introRunning()) { skipIntro(); return; }
         int n = APPS.length;
@@ -2595,8 +2604,12 @@ public class MainActivity extends Activity {
             }
         } else if ("rap".equals(zone)) {
             if (rSel >= Rapper.OWN) rSel = Rapper.OWN - 1;
-            if ("left".equals(k)) rSel = Math.max(0, rSel - 1);
-            else if ("right".equals(k)) rSel = Math.min(Rapper.OWN - 1, rSel + 1);
+            if (searchSel && !"left".equals(k) && !"ok".equals(k) && !"right".equals(k)) searchSel = false;
+            if (searchSel && "ok".equals(k)) { search = new SearchPanel(this); search.open(root); return; }
+            if (searchSel && "right".equals(k)) { }
+            else if (searchSel && "left".equals(k)) searchSel = false;
+            else if ("left".equals(k)) rSel = Math.max(0, rSel - 1);
+            else if ("right".equals(k)) { if (rSel == Rapper.OWN - 1) searchSel = true; else rSel = Math.min(Rapper.OWN - 1, rSel + 1); }
             else if ("up".equals(k)) zone = "cont";
             else if ("down".equals(k)) {
                 if (!news.isEmpty()) zone = "new";
@@ -2872,6 +2885,7 @@ public class MainActivity extends Activity {
                 boolean yt = YtmSync.run(getApplicationContext());
                 Playlists.get(getApplicationContext());
                 Playlists.refresh(getApplicationContext());
+                Catalog.refresh(getApplicationContext());
                 ui.post(new Runnable() { public void run() { if (!launching) { buildLibRow(); applyAll(false); } } });
                 Stats.compute(getApplicationContext());
                 ui.post(new Runnable() { public void run() { showStats(); if (shownRapper >= 0) profile(shownRapper); } });
@@ -2979,6 +2993,69 @@ public class MainActivity extends Activity {
             return;
         }
         openPlaylist((Playlists.PL) o, libCards[i].view);
+    }
+
+    RapCard buildSearchCard() {
+        RapCard rc = new RapCard();
+        FrameLayout f = new FrameLayout(this);
+        final float rad = px(28);
+        f.setOutlineProvider(new ViewOutlineProvider() {
+            @Override
+            public void getOutline(View v, Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), rad); }
+        });
+        f.setClipToOutline(true);
+        GradientDrawable base = Gfx.grad(GradientDrawable.Orientation.TL_BR, new int[]{0xff1a1a22, 0xff0a0a0e}, rad);
+        base.setStroke(Math.max(1, px(1)), Gfx.w(0.12f));
+        f.setBackground(base);
+        Gfx.Icon ic = new Gfx.Icon(this, Gfx.Icon.SEARCH);
+        ic.setColor(Gfx.w(0.9f));
+        f.addView(ic, atD(22, 22, 44, 44));
+        TextView nm = text("Suchen", 38, "Black", Color.WHITE, -0.02f);
+        FrameLayout.LayoutParams nl = new FrameLayout.LayoutParams(-2, -2);
+        nl.gravity = Gravity.BOTTOM | Gravity.START;
+        nl.leftMargin = px(22);
+        nl.bottomMargin = px(46);
+        f.addView(nm, nl);
+        TextView sub = text("Jeden Künstler shufflen", 16, "Medium", Gfx.w(0.65f), 0);
+        FrameLayout.LayoutParams sl = new FrameLayout.LayoutParams(-2, -2);
+        sl.gravity = Gravity.BOTTOM | Gravity.START;
+        sl.leftMargin = px(22);
+        sl.bottomMargin = px(22);
+        f.addView(sub, sl);
+        FrameLayout play = new FrameLayout(this);
+        play.setAlpha(0f);
+        f.addView(play, atD(0, 0, 1, 1));
+        View ring = new View(this);
+        GradientDrawable rg = Gfx.round(Color.TRANSPARENT, rad);
+        rg.setStroke(Math.max(2, px(3)), Gfx.w(0.95f));
+        ring.setBackground(rg);
+        ring.setAlpha(0f);
+        f.addView(ring, new FrameLayout.LayoutParams(-1, -1));
+        f.setAlpha(0.62f);
+        f.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        rc.view = f;
+        rc.ring = ring;
+        rc.play = play;
+        return rc;
+    }
+
+    /** Künstler aus der Suche shufflen. */
+    void openArtist(final Catalog.Artist ar, View src) {
+        if (launching) return;
+        int[] col = PL_COLORS[(ar.name.hashCode() & 0x7fffffff) % PL_COLORS.length];
+        hypeIdx = -2;
+        hypeName = ar.name;
+        hypeSub = "SHUFFLE  ·  " + ar.songs.size() + " SONGS";
+        hypeColor = col[0];
+        launchFx(src, col[0], col[1], ar.name, new Callable<Boolean>() {
+            public Boolean call() {
+                AppDef yt = AppDef.byId("youtube");
+                if (yt == null || yt.pkg == null) { showToast("YouTube nicht gefunden"); return false; }
+                MediaWatcher.startArtist(MainActivity.this, yt.pkg, ar.name, ar.ids());
+                overridePendingTransition(0, 0);
+                return true;
+            }
+        });
     }
 
     void openPlaylist(final Playlists.PL p, View src) {

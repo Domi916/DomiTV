@@ -61,11 +61,24 @@ public class MediaWatcher extends NotificationListenerService {
     /** Name der YouTube-Music-Playlist, die gerade läuft (sonst null). */
     static String listName = null;
 
+    /** true: Künstler aus der Suche (Anzeige "NAME · SHUFFLE"), false: Playlist. */
+    static boolean listIsArtist = false;
+
+    /** Künstler aus der Suche shufflen. */
+    static void startArtist(Context c, String pkg, String name, List<String> ids) {
+        albumTitle = null;
+        mood = null;
+        listName = name;
+        listIsArtist = true;
+        startQueue(c, pkg, Rapper.FAV, new ArrayList<>(ids), true, null);
+    }
+
     /** Eine deiner YouTube-Music-Playlists (gemischt). */
     static void startPlaylist(Context c, String pkg, String name, List<String> ids) {
         albumTitle = null;
         mood = null;
         listName = name;
+        listIsArtist = false;
         startQueue(c, pkg, Rapper.FAV, new ArrayList<>(ids), true, null);
     }
 
