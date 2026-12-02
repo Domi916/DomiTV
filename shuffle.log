@@ -1,0 +1,32 @@
+16:39:31 Mediensteuerung nicht verbunden, verbinde neu
+16:39:31 [eigener Player] Shuffle gestartet: Stimmung daily (2 Songs)
+16:39:34 Favoriten: Song 1/2 M7lc1UVf-VE
+16:39:34 Player: wird geladen (com.google.android.webview 101.0.4951.74)
+16:39:36 Player bereit
+16:39:36 Player: puffert
+16:39:36 Player: puffert
+16:39:37 Player-Fehler 150 bei M7lc1UVf-VE (darf nicht eingebettet werden)
+16:39:38 Player startet nicht von selbst -> Play
+16:39:49 Song startet nach 15 s nicht, lade nochmal
+16:39:49 Favoriten: Song 1/2 M7lc1UVf-VE (neu geladen)
+16:39:49 Player: puffert
+16:39:50 Player-Fehler 150 bei M7lc1UVf-VE (darf nicht eingebettet werden)
+16:39:53 Player startet nicht von selbst -> Play
+16:40:05 Shuffle beendet
+16:40:08 Mediensteuerung nicht verbunden, verbinde neu
+16:40:08 [eigener Player] Shuffle gestartet: Stimmung daily (4 Songs)
+16:40:11 Favoriten: Song 1/4 hHgKJNqZapM
+16:40:11 Player: wird geladen (com.google.android.webview 101.0.4951.74)
+16:40:12 Player bereit
+16:40:12 Player: puffert
+16:40:12 Player-Fehler 150 bei hHgKJNqZapM (darf nicht eingebettet werden)
+16:40:12 Favoriten: Song 2/4 JFYYpxio08w
+16:40:12 Player: zu Ende
+16:40:13 Player: puffert
+16:40:13 Player-Fehler 150 bei JFYYpxio08w (darf nicht eingebettet werden)
+16:40:13 Favoriten: Song 3/4 LVZ71Rqobdo
+16:40:13 Player: zu Ende
+16:40:13 Player: puffert
+16:40:14 Player-Fehler 150 bei LVZ71Rqobdo (darf nicht eingebettet werden)
+16:40:14 eigener Player geht hier nicht (Fehler 150, com.google.android.webview 101.0.4951.74) -> YouTube-App
+16:41:09 Shuffle beendet

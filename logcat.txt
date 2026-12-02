@@ -1,0 +1,94 @@
+--------- beginning of main
+12-02 15:39:31.243  2881  2881 I DomiTV  : Shuffle: Mediensteuerung nicht verbunden, verbinde neu
+12-02 15:39:31.326  2881  2881 I DomiTV  : Shuffle: [eigener Player] Shuffle gestartet: Stimmung daily (2 Songs)
+12-02 15:39:31.996  2881  2881 I DomiTV  : Fenster: at.domi.tvlauncher / android.widget.FrameLayout
+12-02 15:39:31.996  2881  2881 I DomiTV  : Fenster: at.domi.tvlauncher / android.widget.FrameLayout
+12-02 15:39:32.149  2881  2881 I DomiTV  : Fenster: at.domi.tvlauncher / at.domi.tvlauncher.PlayerHost
+12-02 15:39:34.335  2881  2881 I DomiTV  : Shuffle: Favoriten: Song 1/2 M7lc1UVf-VE
+12-02 15:39:34.653  2881  2881 I DomiTV  : Shuffle: Player: wird geladen (com.google.android.webview 101.0.4951.74)
+12-02 15:39:35.349  2881  2881 I DomiTV  : Player-JS: Unrecognized feature: 'picture-in-picture'.
+12-02 15:39:35.349  2881  2881 I DomiTV  : Player-JS: Unrecognized feature: 'web-share'.
+12-02 15:39:35.458  2881  2881 I DomiTV  : Player-JS: Error with Permissions-Policy header: Unrecognized feature: 'ch-ua-form-factors'.
+12-02 15:39:36.300  2881  2881 I DomiTV  : Shuffle: Player bereit
+12-02 15:39:36.493  2881  2881 I DomiTV  : Shuffle: Player: puffert
+12-02 15:39:36.719  2881  2881 I DomiTV  : Shuffle: Player: puffert
+12-02 15:39:37.102  2881  2881 I DomiTV  : Shuffle: Player-Fehler 150 bei M7lc1UVf-VE (darf nicht eingebettet werden)
+12-02 15:39:38.665  2881  2881 I DomiTV  : Shuffle: Player startet nicht von selbst -> Play
+12-02 15:39:49.670  2881  2881 I DomiTV  : Shuffle: Song startet nach 15 s nicht, lade nochmal
+12-02 15:39:49.671  2881  2881 I DomiTV  : Shuffle: Favoriten: Song 1/2 M7lc1UVf-VE (neu geladen)
+12-02 15:39:49.828  2881  2881 I DomiTV  : Shuffle: Player: puffert
+12-02 15:39:50.184  2881  2881 I DomiTV  : Shuffle: Player-Fehler 150 bei M7lc1UVf-VE (darf nicht eingebettet werden)
+12-02 15:39:53.762  2881  2881 I DomiTV  : Shuffle: Player startet nicht von selbst -> Play
+12-02 15:40:05.654  2881  2881 I DomiTV  : Shuffle: Shuffle beendet
+12-02 15:40:05.890  2881  2881 I DomiTV  : netflix -> null
+12-02 15:40:05.890  2881  2881 I DomiTV  : youtube -> null
+12-02 15:40:05.890  2881  2881 I DomiTV  : prime -> null
+12-02 15:40:05.890  2881  2881 I DomiTV  : disney -> null
+12-02 15:40:05.890  2881  2881 I DomiTV  : spotify -> null
+12-02 15:40:06.190  2881  2881 I DomiTV  : Fenster: at.domi.tvlauncher / at.domi.tvlauncher.MainActivity
+12-02 15:40:06.426  2881  2881 I DomiTV  : Fenster: at.domi.tvlauncher / at.domi.tvlauncher.MainActivity
+12-02 15:40:08.869  2881  2881 I DomiTV  : Shuffle: Mediensteuerung nicht verbunden, verbinde neu
+12-02 15:40:08.926  2881  2881 I DomiTV  : Shuffle: [eigener Player] Shuffle gestartet: Stimmung daily (4 Songs)
+12-02 15:40:08.996  2881  2881 E DomiTV  : Overlay nicht möglich
+12-02 15:40:08.996  2881  2881 E DomiTV  : java.lang.IllegalStateException: The specified child already has a parent. You must call removeView() on the child's parent first.
+12-02 15:40:08.996  2881  2881 E DomiTV  : 	at android.view.ViewGroup.addViewInner(ViewGroup.java:5248)
+12-02 15:40:08.996  2881  2881 E DomiTV  : 	at android.view.ViewGroup.addView(ViewGroup.java:5077)
+12-02 15:40:08.996  2881  2881 E DomiTV  : 	at android.view.ViewGroup.addView(ViewGroup.java:5049)
+12-02 15:40:08.996  2881  2881 E DomiTV  : 	at at.domi.tvlauncher.LyricsOverlay.show(LyricsOverlay.java:293)
+12-02 15:40:08.996  2881  2881 E DomiTV  : 	at at.domi.tvlauncher.HomeWatcherService$1.run(HomeWatcherService.java:43)
+12-02 15:40:08.996  2881  2881 E DomiTV  : 	at android.os.Handler.handleCallback(Handler.java:942)
+12-02 15:40:08.996  2881  2881 E DomiTV  : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-02 15:40:08.996  2881  2881 E DomiTV  : 	at android.os.Looper.loopOnce(Looper.java:201)
+12-02 15:40:08.996  2881  2881 E DomiTV  : 	at android.os.Looper.loop(Looper.java:288)
+12-02 15:40:08.996  2881  2881 E DomiTV  : 	at android.app.ActivityThread.main(ActivityThread.java:7898)
+12-02 15:40:08.996  2881  2881 E DomiTV  : 	at java.lang.reflect.Method.invoke(Native Method)
+12-02 15:40:08.996  2881  2881 E DomiTV  : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-02 15:40:08.996  2881  2881 E DomiTV  : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-02 15:40:09.114  2881  2881 I DomiTV  : Fenster: at.domi.tvlauncher / android.widget.FrameLayout
+12-02 15:40:09.162  2881  2881 I DomiTV  : Fenster: at.domi.tvlauncher / at.domi.tvlauncher.PlayerHost
+12-02 15:40:11.928  2881  2881 I DomiTV  : Shuffle: Favoriten: Song 1/4 hHgKJNqZapM
+12-02 15:40:11.941  2881  2881 I DomiTV  : Shuffle: Player: wird geladen (com.google.android.webview 101.0.4951.74)
+12-02 15:40:12.106  2881  2881 I DomiTV  : Player-JS: Unrecognized feature: 'picture-in-picture'.
+12-02 15:40:12.106  2881  2881 I DomiTV  : Player-JS: Unrecognized feature: 'web-share'.
+12-02 15:40:12.190  2881  2881 I DomiTV  : Player-JS: Error with Permissions-Policy header: Unrecognized feature: 'ch-ua-form-factors'.
+12-02 15:40:12.428  2881  2881 I DomiTV  : Shuffle: Player bereit
+12-02 15:40:12.556  2881  2881 I DomiTV  : Shuffle: Player: puffert
+12-02 15:40:12.733  2881  2881 I DomiTV  : Shuffle: Player-Fehler 150 bei hHgKJNqZapM (darf nicht eingebettet werden)
+12-02 15:40:12.738  2881  2881 I DomiTV  : Shuffle: Favoriten: Song 2/4 JFYYpxio08w
+12-02 15:40:12.879  2881  2881 I DomiTV  : Shuffle: Player: zu Ende
+12-02 15:40:13.055  2881  2881 I DomiTV  : Shuffle: Player: puffert
+12-02 15:40:13.355  2881  2881 I DomiTV  : Shuffle: Player-Fehler 150 bei JFYYpxio08w (darf nicht eingebettet werden)
+12-02 15:40:13.358  2881  2881 I DomiTV  : Shuffle: Favoriten: Song 3/4 LVZ71Rqobdo
+12-02 15:40:13.629  2881  2881 I DomiTV  : Shuffle: Player: zu Ende
+12-02 15:40:13.696  2881  2881 I DomiTV  : Shuffle: Player: puffert
+12-02 15:40:14.586  2881  2881 I DomiTV  : Shuffle: Player-Fehler 150 bei LVZ71Rqobdo (darf nicht eingebettet werden)
+12-02 15:40:14.586  2881  2881 I DomiTV  : Shuffle: eigener Player geht hier nicht (Fehler 150, com.google.android.webview 101.0.4951.74) -> YouTube-App
+12-02 15:40:14.627  2881  2881 E DomiTV  : Shuffle: Start fehlgeschlagen
+12-02 15:40:14.627  2881  2881 E DomiTV  : android.content.ActivityNotFoundException: No Activity found to handle Intent { act=android.intent.action.VIEW dat=https://www.youtube.com/... flg=0x10000000 pkg=com.google.android.youtube.tv }
+12-02 15:40:14.627  2881  2881 E DomiTV  : 	at android.app.Instrumentation.checkStartActivityResult(Instrumentation.java:2161)
+12-02 15:40:14.627  2881  2881 E DomiTV  : 	at android.app.Instrumentation.execStartActivity(Instrumentation.java:1805)
+12-02 15:40:14.627  2881  2881 E DomiTV  : 	at android.app.ContextImpl.startActivity(ContextImpl.java:1101)
+12-02 15:40:14.627  2881  2881 E DomiTV  : 	at android.app.ContextImpl.startActivity(ContextImpl.java:1072)
+12-02 15:40:14.627  2881  2881 E DomiTV  : 	at android.content.ContextWrapper.startActivity(ContextWrapper.java:432)
+12-02 15:40:14.627  2881  2881 E DomiTV  : 	at at.domi.tvlauncher.MediaWatcher.play(MediaWatcher.java:461)
+12-02 15:40:14.627  2881  2881 E DomiTV  : 	at at.domi.tvlauncher.MediaWatcher.play(MediaWatcher.java:400)
+12-02 15:40:14.627  2881  2881 E DomiTV  : 	at at.domi.tvlauncher.MediaWatcher.embedGiveUp(MediaWatcher.java:272)
+12-02 15:40:14.627  2881  2881 E DomiTV  : 	at at.domi.tvlauncher.MediaWatcher.onEmbedError(MediaWatcher.java:253)
+12-02 15:40:14.627  2881  2881 E DomiTV  : 	at at.domi.tvlauncher.EmbedPlayer$Bridge$3.run(EmbedPlayer.java:143)
+12-02 15:40:14.627  2881  2881 E DomiTV  : 	at android.os.Handler.handleCallback(Handler.java:942)
+12-02 15:40:14.627  2881  2881 E DomiTV  : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-02 15:40:14.627  2881  2881 E DomiTV  : 	at android.os.Looper.loopOnce(Looper.java:201)
+12-02 15:40:14.627  2881  2881 E DomiTV  : 	at android.os.Looper.loop(Looper.java:288)
+12-02 15:40:14.627  2881  2881 E DomiTV  : 	at android.app.ActivityThread.main(ActivityThread.java:7898)
+12-02 15:40:14.627  2881  2881 E DomiTV  : 	at java.lang.reflect.Method.invoke(Native Method)
+12-02 15:40:14.627  2881  2881 E DomiTV  : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-02 15:40:14.627  2881  2881 E DomiTV  : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-02 15:40:41.106  2881  4616 I DomiTV  : Wetter: ☀  1° 
+12-02 15:41:09.694  2881  2881 I DomiTV  : Shuffle: Shuffle beendet
+12-02 15:41:09.721  2881  2881 I DomiTV  : netflix -> null
+12-02 15:41:09.721  2881  2881 I DomiTV  : youtube -> null
+12-02 15:41:09.721  2881  2881 I DomiTV  : prime -> null
+12-02 15:41:09.721  2881  2881 I DomiTV  : disney -> null
+12-02 15:41:09.721  2881  2881 I DomiTV  : spotify -> null
+12-02 15:41:09.864  2881  2881 I DomiTV  : Fenster: at.domi.tvlauncher / at.domi.tvlauncher.MainActivity
+12-02 15:41:10.152  2881  2881 I DomiTV  : Fenster: at.domi.tvlauncher / at.domi.tvlauncher.MainActivity
