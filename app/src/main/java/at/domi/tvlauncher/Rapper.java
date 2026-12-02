@@ -82,9 +82,17 @@ final class Rapper {
     /** {videoId, Titel} aus assets/songs/<name>.txt */
     List<String[]> songsWithTitles(android.content.Context c) {
         List<String[]> out = new ArrayList<>();
+        read(c, "songs/" + slug(name) + ".txt", out);
+        // Unreleased (Leaks) gehören mit in den Shuffle
+        if (c.getSharedPreferences("domitv", android.content.Context.MODE_PRIVATE).getBoolean("unreleased", true))
+            read(c, "songs/" + slug(name) + ".unreleased.txt", out);
+        return out;
+    }
+
+    static void read(android.content.Context c, String asset, List<String[]> out) {
         try {
             java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(
-                    c.getAssets().open("songs/" + slug(name) + ".txt"), "UTF-8"));
+                    c.getAssets().open(asset), "UTF-8"));
             String line;
             while ((line = r.readLine()) != null) {
                 int k = line.indexOf('|');
@@ -93,7 +101,6 @@ final class Rapper {
             }
             r.close();
         } catch (Exception ignored) { }
-        return out;
     }
 
     final String name;
