@@ -1,0 +1,100 @@
+12-02 16:39:16.316  2772  2824 W FA-SVC  : Failed to get dsid. appId, exception type, exception: com.google.android.tungsten.setupwraith, java.lang.ClassNotFoundException, java.lang.ClassNotFoundException: com.google.android.gms.ads.social.GmsDoritosProvider
+12-02 16:39:16.448  2397  2977 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:39:16.680  2397  2977 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:39:17.093  3409  3409 I DomiTV  : Gerät stark: false
+12-02 16:39:17.095  3409  3409 I DomiTV  : netflix -> null
+12-02 16:39:17.096  3409  3409 I DomiTV  : youtube -> null
+12-02 16:39:17.096  3409  3409 I DomiTV  : prime -> null
+12-02 16:39:17.096  3409  3409 I DomiTV  : disney -> null
+12-02 16:39:17.096  3409  3409 I DomiTV  : spotify -> null
+12-02 16:39:19.648  3451  3545 W KeyStore: KeyStore exception
+12-02 16:39:19.648  3451  3545 W KeyStore: android.os.ServiceSpecificException:  (code 7)
+12-02 16:39:19.648  3451  3545 W KeyStore: 	at android.os.Parcel.createException(Parcel.java:1964)
+12-02 16:39:19.648  3451  3545 W KeyStore: 	at android.os.Parcel.readException(Parcel.java:1918)
+12-02 16:39:19.648  3451  3545 W KeyStore: 	at android.os.Parcel.readException(Parcel.java:1868)
+12-02 16:39:21.894  2397  2901 W zgm     : java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-02 16:39:23.159  1949  3332 W ActivityManager: Exception when unbinding service com.google.android.katniss/org.chromium.content.app.SandboxedProcessService0
+12-02 16:39:23.159  1949  3332 W ActivityManager: android.os.DeadObjectException
+12-02 16:39:24.981  2772  3436 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:39:25.222  2772  3436 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:39:25.450  2772  2856 W FontLog : java.util.concurrent.TimeoutException: Waited 10000 milliseconds (plus 36 milliseconds, 936356 nanoseconds delay) for aqge@69c8dbf[status=PENDING]
+12-02 16:39:25.640  3451  3545 W KeyStore: KeyStore exception
+12-02 16:39:25.640  3451  3545 W KeyStore: android.os.ServiceSpecificException:  (code 7)
+12-02 16:39:25.640  3451  3545 W KeyStore: 	at android.os.Parcel.createException(Parcel.java:1964)
+12-02 16:39:25.640  3451  3545 W KeyStore: 	at android.os.Parcel.readException(Parcel.java:1918)
+12-02 16:39:25.640  3451  3545 W KeyStore: 	at android.os.Parcel.readException(Parcel.java:1868)
+12-02 16:39:26.652  3830  3854 E AndroidRuntime: FATAL EXCEPTION: AsyncDvrDbTask-0
+12-02 16:39:26.652  3830  3854 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-02 16:39:26.652  3830  3854 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:252)
+12-02 16:39:26.652  3830  3854 E AndroidRuntime: Caused by: android.database.sqlite.SQLiteException: no such column: failed_reason (code 1 SQLITE_ERROR): , while compiling: SELECT _id, priority, type, input_id, channel_id, program_id, program_title, start_time_utc_millis, end_time_utc_millis, season_number, episode_number, episode_title, program_description, program_long_description, program_poster_art_uri, program_thumbnail_uri, state, failed_reason, series_recording_id FROM schedules
+12-02 16:39:29.274  3930  3930 E CarrierIdProvider: read carrier list from ota pb failure: java.io.FileNotFoundException: /data/misc/carrierid/carrier_list.pb (No such file or directory)
+12-02 16:39:29.511  2397  2974 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:39:29.530  2397  3063 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:39:29.713  2397  3063 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:39:29.770  2397  2974 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:39:30.310  2772  3457 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:39:30.612  2772  3457 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:39:32.949  2772  3987 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:39:33.020  2397  2972 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:39:33.105  2397  2972 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:39:33.160  2772  3987 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:39:35.222  2397  3063 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:39:35.262  2397  3063 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:39:36.530  2397  2976 W Nearby  : java.lang.IllegalStateException: BluetoothAdapter not ready yet!
+12-02 16:39:55.118  2397  2965 W Nearby  : java.lang.IllegalStateException: BluetoothAdapter not ready yet!
+12-02 16:40:17.011  2397  2965 W GLSUser : java.io.IOException: Invalid scope
+12-02 16:40:17.052  2397  2965 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:40:17.100  2397  2965 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:40:17.159  2397  2965 W GLSUser : [AppCertManager] IOException while requesting key: 
+12-02 16:40:17.159  2397  2965 W GLSUser : java.io.IOException: Invalid device key response.
+12-02 16:40:17.190  2397  3063 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:40:17.259  2397  3063 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:40:17.583  2397  3063 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:40:17.691  2397  3063 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 16:40:55.902  3409  4596 I DomiTV  : Wetter: ☀  1° 
+12-02 16:41:26.921  2397  4023 W GLSUser : java.io.IOException: Invalid scope
+12-02 16:41:26.980  2397  4023 W GLSUser : [AppCertManager] IOException while requesting key: 
+12-02 16:41:26.980  2397  4023 W GLSUser : java.io.IOException: Invalid device key response.
+12-02 16:42:44.413  3409  3409 I DomiTV  : netflix -> null
+12-02 16:42:44.413  3409  3409 I DomiTV  : youtube -> null
+12-02 16:42:44.413  3409  3409 I DomiTV  : prime -> null
+12-02 16:42:44.413  3409  3409 I DomiTV  : disney -> null
+12-02 16:42:44.413  3409  3409 I DomiTV  : spotify -> null
+12-02 16:42:49.228  3409  3409 I DomiTV  : netflix -> null
+12-02 16:42:49.228  3409  3409 I DomiTV  : youtube -> null
+12-02 16:42:49.229  3409  3409 I DomiTV  : prime -> null
+12-02 16:42:49.229  3409  3409 I DomiTV  : disney -> null
+12-02 16:42:49.229  3409  3409 I DomiTV  : spotify -> null
+12-02 16:42:51.347  3409  3409 I DomiTV  : Tastenfilter aktiv, flags=32
+12-02 16:42:51.347  3409  3409 I DomiTV  : Fenster: at.domi.tvlauncher / at.domi.tvlauncher.MainActivity
+12-02 16:42:55.750  3409  3409 I DomiTV  : Fenster: at.domi.tvlauncher / android.widget.FrameLayout
+12-02 16:42:55.750  3409  3409 I DomiTV  : Fenster: at.domi.tvlauncher / android.widget.FrameLayout
+12-02 16:42:55.872  3409  5323 I DomiTV  : Songtext: overseas / Ken Carson Zeilen=33 offset=0
+12-02 16:43:15.385  3409  5339 I DomiTV  : Songtext: friend or foe / bleood Zeilen=59 offset=0
+12-02 16:43:26.235  3409  5350 I DomiTV  : Songtext: stressed / Nettspend Zeilen=36 offset=0
+12-02 16:43:46.489  3409  5381 I DomiTV  : Update: installiert 52, neu 191
+12-02 16:43:51.083  3409  3409 I DomiTV  : Update-Status -1 null
+12-02 16:43:51.420  3409  3409 I DomiTV  : Fenster: com.google.android.packageinstaller / android.widget.FrameLayout
+12-02 16:43:52.159  3409  3409 I DomiTV  : Fenster: com.google.android.packageinstaller / android.app.AlertDialog
+12-02 16:43:52.493  3409  3409 I DomiTV  : Fenster: com.google.android.packageinstaller / com.android.packageinstaller.PackageInstallerActivity
+12-02 16:43:59.178  3409  5427 I DomiTV  : Songtext: Lose It / Ken Carson Zeilen=37 offset=0
+12-02 16:44:08.550  3409  3409 I DomiTV  : Shuffle: Shuffle beendet
+12-02 16:44:08.608  3409  3409 I DomiTV  : netflix -> null
+12-02 16:44:08.608  3409  3409 I DomiTV  : youtube -> null
+12-02 16:44:08.608  3409  3409 I DomiTV  : prime -> null
+12-02 16:44:08.608  3409  3409 I DomiTV  : disney -> null
+12-02 16:44:08.608  3409  3409 I DomiTV  : spotify -> null
+12-02 16:44:08.713  3409  3409 I DomiTV  : Fenster: at.domi.tvlauncher / at.domi.tvlauncher.MainActivity
+12-02 16:44:08.796  3409  3409 I DomiTV  : Fenster: at.domi.tvlauncher / at.domi.tvlauncher.MainActivity
+12-02 16:44:15.951  2397  4023 W GLSUser : java.io.IOException: Invalid scope
+12-02 16:44:15.986  2397  4023 W GLSUser : [AppCertManager] IOException while requesting key: 
+12-02 16:44:15.986  2397  4023 W GLSUser : java.io.IOException: Invalid device key response.
+12-02 16:44:16.132  5491  5510 E AndroidRuntime: FATAL EXCEPTION: AsyncDvrDbTask-0
+12-02 16:44:16.132  5491  5510 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-02 16:44:16.132  5491  5510 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:252)
+12-02 16:44:16.132  5491  5510 E AndroidRuntime: Caused by: android.database.sqlite.SQLiteException: no such column: failed_reason (code 1 SQLITE_ERROR): , while compiling: SELECT _id, priority, type, input_id, channel_id, program_id, program_title, start_time_utc_millis, end_time_utc_millis, season_number, episode_number, episode_title, program_description, program_long_description, program_poster_art_uri, program_thumbnail_uri, state, failed_reason, series_recording_id FROM schedules
+12-02 16:44:18.041  3409  3409 I DomiTV  : netflix -> null
+12-02 16:44:18.042  3409  3409 I DomiTV  : youtube -> null
+12-02 16:44:18.042  3409  3409 I DomiTV  : prime -> null
+12-02 16:44:18.042  3409  3409 I DomiTV  : disney -> null
+12-02 16:44:18.042  3409  3409 I DomiTV  : spotify -> null
