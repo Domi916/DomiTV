@@ -1,5 +1,15 @@
 [
 {
+"artist": "Ken Carson",
+"title": "00taskforce GRAIL",
+"date": "2026-12-02",
+"type": "leak",
+"cover": null,
+"tracks": [
+"splrBR_hRbU"
+]
+},
+{
 "artist": "Bleood",
 "title": "POKER FACE",
 "date": "2026-11-28",
@@ -27,16 +37,6 @@
 "cover": null,
 "tracks": [
 "CK73U6MfHUA"
-]
-},
-{
-"artist": "Ken Carson",
-"title": "Switching The Mode",
-"date": "2026-11-21",
-"type": "leak",
-"cover": null,
-"tracks": [
-"MXPwVtoavOc"
 ]
 },
 {
