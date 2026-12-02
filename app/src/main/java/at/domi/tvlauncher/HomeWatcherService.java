@@ -159,6 +159,7 @@ public class HomeWatcherService extends AccessibilityService {
                 return;
             }
             if ("stop".equals(t)) { MediaWatcher.stop(); return; }
+            if ("log".equals(t)) { if (overlay != null) overlay.showLog(); return; }
             MediaWatcher.appCtx = getApplicationContext();
             MediaWatcher.active = true;
             MediaWatcher.rapperIndex = r;
@@ -391,8 +392,16 @@ public class HomeWatcherService extends AccessibilityService {
         }
         // ☰ Menü-Taste: Anzeige wechseln (Songtext → Audio → Video)
         if (MediaWatcher.active && k == android.view.KeyEvent.KEYCODE_MENU) {
+            if (overlay == null) overlay = new LyricsOverlay(this);
+            // ☰ gedrückt halten: Protokoll anzeigen (zum Fehlersuchen, abfotografieren)
+            if (e.getAction() == android.view.KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) downAt = SystemClock.elapsedRealtime();
+            if (e.getAction() == android.view.KeyEvent.ACTION_DOWN && !likeDone && SystemClock.elapsedRealtime() - downAt > 800) {
+                likeDone = true;
+                overlay.showLog();
+                return true;
+            }
             if (e.getAction() == android.view.KeyEvent.ACTION_UP) {
-                if (overlay == null) overlay = new LyricsOverlay(this);
+                if (likeDone) { likeDone = false; return true; }
                 overlay.cycleMode();
             }
             return true;

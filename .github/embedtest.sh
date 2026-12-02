@@ -19,7 +19,9 @@ adb shell input keyevent 82; sleep 2
 adb shell am broadcast -a at.domi.tvlauncher.TEST_OVERLAY --es title stop; sleep 3
 # 2) Normaler Ablauf
 adb shell am broadcast -a at.domi.tvlauncher.TEST_OVERLAY --es title embed --es ids "hHgKJNqZapM,JFYYpxio08w,LVZ71Rqobdo,ejtqa0fo50s"
-sleep 15; shot 50_embed_a
+sleep 6; shot 50a_loading
+sleep 9; shot 50_embed_a
+adb shell am broadcast -a at.domi.tvlauncher.TEST_OVERLAY --es title log; sleep 2; shot 50b_log
 sleep 10; shot 51_embed_b
 adb shell input keyevent 23; sleep 2; shot 52_embed_pause
 adb shell input keyevent 23; sleep 3

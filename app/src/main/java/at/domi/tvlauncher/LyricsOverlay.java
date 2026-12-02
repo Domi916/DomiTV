@@ -282,7 +282,7 @@ final class LyricsOverlay {
         title.setText("");
         clearLyrics("");
         status.setText("Lädt …");
-        hint.setText("◀ ▶ Song   OK Pause   ▼ ♥ Favorit (halten: mehr wie das)   ▲ nie wieder   ☰ Anzeige   ↩ Ende");
+        hint.setText("◀ ▶ Song   OK Pause   ▼ ♥ Favorit (halten: mehr wie das)   ▲ nie wieder   ☰ Anzeige (halten: Protokoll)   ↩ Ende");
         if (!added) {
             try {
                 wm.addView(root, params());
@@ -500,6 +500,30 @@ final class LyricsOverlay {
         try { wm.removeView(root); } catch (Exception ignored) { }
         try { wm.removeView(badgeHost); } catch (Exception ignored) { }
         added = false;
+    }
+
+    TextView logPanel;
+
+    /** Letzte Schritte groß anzeigen (☰ halten) – zum Abfotografieren, wenn etwas hängt. */
+    void showLog() {
+        if (root == null) return;
+        if (logPanel == null) {
+            logPanel = new TextView(c);
+            logPanel.setTextColor(0xffe8e8e8);
+            logPanel.setTextSize(TypedValue.COMPLEX_UNIT_PX, px(24));
+            logPanel.setTypeface(Typeface.MONOSPACE);
+            logPanel.setBackgroundColor(0xee101014);
+            int p = (int) px(28);
+            logPanel.setPadding(p, p, p, p);
+            root.addView(logPanel, at(140, 140, 1640, -2));
+        }
+        String t = MediaWatcher.tail(16);
+        String diag = c.getSharedPreferences("domitv", Context.MODE_PRIVATE).getString("embedDiag", null);
+        logPanel.setText("PROTOKOLL  (" + EmbedPlayer.webViewInfo(c) + ")\n\n" + t + (diag != null ? "\n\nletzter Player-Fehler: " + diag : ""));
+        logPanel.bringToFront();
+        logPanel.animate().cancel();
+        logPanel.setAlpha(1f);
+        logPanel.animate().alpha(0f).setStartDelay(15000).setDuration(600).start();
     }
 
     void badge(String s) {

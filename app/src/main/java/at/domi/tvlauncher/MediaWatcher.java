@@ -104,7 +104,7 @@ public class MediaWatcher extends NotificationListenerService {
     /** Der eigene Player geht auf diesem Gerät nicht (mehrere Fehler ohne einen einzigen gespielten Song). */
     static boolean embedBroken = false;
     static int embedState = -9, embedFails = 0, embedPlayed = 0;
-    static long lastTickAt = 0, bufferingSince = 0;
+    static long lastTickAt = 0, bufferingSince = 0, embedStartAt = 0, statusAt = 0;
     static boolean embedReady = false, nudged = false;
 
     static void startQueue(Context c, String pkg, int index, List<String> songs, boolean shuffle, String firstId) {
@@ -127,8 +127,12 @@ public class MediaWatcher extends NotificationListenerService {
             try { requestRebind(new ComponentName(c, MediaWatcher.class)); } catch (Throwable ignored) { }
         }
         unmuteHard(c);
-        embed = !embedBroken && c.getSharedPreferences("domitv", Context.MODE_PRIVATE).getBoolean("eigenerPlayer", true);
-        embedState = -9; embedFails = 0; embedPlayed = 0; embedReady = false;
+        android.content.SharedPreferences pp = c.getSharedPreferences("domitv", Context.MODE_PRIVATE);
+        // ging der eigene Player auf dieser WebView-Version schon nicht: einen Tag lang gleich die YouTube-App nehmen
+        String wv = EmbedPlayer.webViewInfo(c);
+        boolean knownBad = wv.equals(pp.getString("embedBadWv", "")) && System.currentTimeMillis() - pp.getLong("embedBadAt", 0) < 24L * 3600000L;
+        embed = !embedBroken && !knownBad && pp.getBoolean("eigenerPlayer", true);
+        embedState = -9; embedFails = 0; embedPlayed = 0; embedReady = false; embedStartAt = 0;
         lastTickAt = SystemClock.elapsedRealtime();
         if (embed) {
             PlayerHost.open(c.getApplicationContext());
@@ -246,20 +250,37 @@ public class MediaWatcher extends NotificationListenerService {
         if (testNoFallback) return;
         if ((code == 101 || code == 150) && embedPlayed > 0) markNoEmbed(appCtx, id);
         // geht gar nichts (3 Fehler hintereinander, noch kein einziger Song gespielt): zurück zum alten Weg über die YouTube-App
-        if (embedPlayed == 0 && embedFails >= 3) {
-            embedBroken = true;
-            log(appCtx, "eigener Player geht hier nicht -> YouTube-App");
-            HomeWatcherService.overlayBadge("Eigener Player geht nicht (Fehler " + code + ") – spiele über die YouTube-App");
-            HomeWatcherService.embedClose();
-            embed = false;   // (die schwarze Seite bleibt darunter, YouTube kommt darüber)
-            mh.removeCallbacks(embedCheck);
-            HomeWatcherService.overlaySwitching();
-            play(appCtx);
-            return;
-        }
+        if (embedPlayed == 0 && embedFails >= 3) { embedGiveUp("Fehler " + code); return; }
         pos++;
         HomeWatcherService.overlaySwitching();
         play(appCtx);
+    }
+
+    /** Eigener Player geht auf diesem Gerät nicht: für diese Sitzung (und einen Tag für diese WebView-Version) zur YouTube-App wechseln. */
+    static void embedGiveUp(String reason) {
+        embedBroken = true;
+        String wv = EmbedPlayer.webViewInfo(appCtx);
+        log(appCtx, "eigener Player geht hier nicht (" + reason + ", " + wv + ") -> YouTube-App");
+        appCtx.getSharedPreferences("domitv", Context.MODE_PRIVATE).edit()
+                .putString("embedBadWv", wv).putLong("embedBadAt", System.currentTimeMillis())
+                .putString("embedDiag", reason + " · " + wv).apply();
+        HomeWatcherService.overlayBadge("Eigener Player geht nicht (" + reason + ") – spiele über die YouTube-App");
+        HomeWatcherService.embedClose();
+        embed = false;   // (die schwarze Seite bleibt darunter, YouTube kommt darüber)
+        mh.removeCallbacks(embedCheck);
+        HomeWatcherService.overlaySwitching();
+        play(appCtx);
+    }
+
+    static String phase() {
+        if (!embedReady) return "Player startet";
+        switch (embedState) {
+            case 3: return "puffert";
+            case 5: return "Song geladen, startet";
+            case 2: return "pausiert";
+            case -1: return "Song wird geholt";
+            default: return "Player bereit";
+        }
     }
 
     /** Überwachung des eigenen Players (läuft unabhängig vom Benachrichtigungs-Dienst). */
@@ -269,6 +290,16 @@ public class MediaWatcher extends NotificationListenerService {
             mh.postDelayed(this, 500);
             long now = SystemClock.elapsedRealtime();
             long since = now - launchedAt;
+            // beim Laden anzeigen, was gerade passiert (hilft beim Fehlersuchen)
+            if (awaitingOurs && since > 3000 && now - statusAt > 1500) {
+                statusAt = now;
+                HomeWatcherService.overlayStatus("Lädt …  ·  " + phase() + "  ·  " + since / 1000 + " s");
+            }
+            // noch nie ein Song gelaufen und schon 35 s vergeblich: eigener Player geht hier nicht
+            if (embedPlayed == 0 && embedStartAt > 0 && now - embedStartAt > 35000) {
+                embedGiveUp(phase() + " nach 35 s");
+                return;
+            }
             // Player antwortet gar nicht mehr (WebView hängt): neu aufbauen und an der Stelle weitermachen
             long limit = embedReady ? 8000 : 20000;   // beim allerersten Laden darf es länger dauern
             if (now - lastTickAt > limit && since > limit) {
@@ -281,7 +312,7 @@ public class MediaWatcher extends NotificationListenerService {
                 return;
             }
             // Video geladen, startet aber nicht von selbst: einmal anstupsen
-            if (awaitingOurs && embedReady && !nudged && since > 4000 && (embedState == 5 || embedState == 2)) {
+            if (awaitingOurs && embedReady && !nudged && since > 4000 && (embedState == 5 || embedState == 2 || embedState == -1)) {
                 nudged = true;
                 log(appCtx, "Player startet nicht von selbst -> Play");
                 HomeWatcherService.embedCmd("play()");
@@ -411,6 +442,7 @@ public class MediaWatcher extends NotificationListenerService {
                 if (pos >= queue.size()) { if (albumTitle == null) Collections.shuffle(queue); pos = 0; }
                 id = queue.get(pos);
             }
+            if (embedStartAt == 0) embedStartAt = SystemClock.elapsedRealtime();
             embedState = -9;
             bufferingSince = 0;
             playing = false;
