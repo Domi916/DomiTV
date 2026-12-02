@@ -26,6 +26,7 @@ final class EmbedPlayer {
     final WebView web;
     final Handler ui = new Handler(Looper.getMainLooper());
     boolean destroyed = false;
+    static volatile String lastWv = null;
     /** Seite + YouTube-Skript fertig? Vorher gemerkte Songs werden dann geladen. */
     boolean jsReady = false;
     String pendId = null;
@@ -80,7 +81,8 @@ final class EmbedPlayer {
         });
         web.addJavascriptInterface(new Bridge(), "Domi");
         web.loadDataWithBaseURL(ORIGIN + "/", HTML, "text/html", "utf-8", null);
-        MediaWatcher.log(c, "Player: wird geladen (" + webViewInfo(c) + ")");
+        lastWv = webViewInfo(c);
+        MediaWatcher.log(c, "Player: wird geladen (" + lastWv + ")");
     }
 
     /** Song laden und abspielen (ab startMs). */

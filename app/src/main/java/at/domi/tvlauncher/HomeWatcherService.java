@@ -220,6 +220,14 @@ public class HomeWatcherService extends AccessibilityService {
                         w.write(new java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.ROOT).format(new java.util.Date()) + " " + sb);
                         w.close();
                     } catch (Throwable ignored) { }
+                    // lief gerade der eigene Player: für diese WebView-Version einen Tag lang die YouTube-App nehmen
+                    if (MediaWatcher.active && MediaWatcher.embed && EmbedPlayer.lastWv != null) {
+                        try {
+                            getSharedPreferences("domitv", MODE_PRIVATE).edit()
+                                    .putString("embedBadWv", EmbedPlayer.lastWv).putLong("embedBadAt", System.currentTimeMillis())
+                                    .putString("embedDiag", "Stick eingefroren · " + EmbedPlayer.lastWv).commit();
+                        } catch (Throwable ignored) { }
+                    }
                     android.os.Process.killProcess(android.os.Process.myPid());
                 }
             }
