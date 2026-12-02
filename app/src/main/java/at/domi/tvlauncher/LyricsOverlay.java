@@ -332,7 +332,7 @@ final class LyricsOverlay {
                             trackList.setOrientation(android.widget.LinearLayout.VERTICAL);
                             trackList.setBackground(Gfx.round(0xb3000000, (int) px(28)));
                             trackList.setPadding((int) px(26), (int) px(22), (int) px(26), (int) px(22));
-                            root.addView(trackList, at(1470, player != null ? 410 : 190, 360, -2));
+                            root.addView(trackList, at(1470, 190, 360, -2));
                         }
                         trackList.removeAllViews();
                         TextView h = text(15, "Bold", accent);
@@ -453,12 +453,14 @@ final class LyricsOverlay {
 
     // ---------------- eigener Player (Video klein oben rechts, Songtext daneben) ----------------
     EmbedPlayer player;
-    static final float VX = 1420, VY = 160, VW = 400, VH = 225;
+    // klein unten rechts über dem Fortschrittsbalken (YouTube verlangt, dass der Player sichtbar bleibt)
+    static final float VX = 1380, VY = 727, VW = 400, VH = 225;
 
     void loadVideo(String id, long startMs) {
         if (root == null) build();
         if (player == null) {
             player = new EmbedPlayer(c);
+            if (mode == AUDIO) { mode = LYRICS; applyMode(false); }
             root.addView(player.web, videoLp());
             lyricBox.setLayoutParams(at(140, 0, 1220, -2));
         }
@@ -534,7 +536,9 @@ final class LyricsOverlay {
     }
 
     void cycleMode() {
-        mode = (mode + 1) % 3;
+        // eigener Player: ☰ wechselt nur zwischen Songtext und Video im Vollbild
+        if (player != null) mode = mode == VIDEO ? LYRICS : VIDEO;
+        else mode = (mode + 1) % 3;
         prefs.edit().putInt("anzeige", mode).apply();
         applyMode(true);
     }
