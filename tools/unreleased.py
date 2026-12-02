@@ -63,8 +63,14 @@ def main():
         fresh = c and (today - datetime.date.fromisoformat(c["at"])).days < REFRESH_DAYS
         if not fresh or FORCE:
             got = collect(name)
-            if got or not c:
-                cache[name] = {"at": today.isoformat(), "songs": got}
+            # mit den bisher gefundenen zusammenlegen: die Liste wächst mit der Zeit
+            merged = {norm(x["song"]): x for x in (c or {}).get("songs", [])}
+            for x in got:
+                k = norm(x["song"])
+                if k not in merged or x["views"] > merged[k]["views"]:
+                    merged[k] = x
+            songs_all = sorted(merged.values(), key=lambda x: -x["views"])[:PER_RAPPER + 40]
+            cache[name] = {"at": today.isoformat(), "songs": songs_all}
         songs = cache.get(name, {}).get("songs", [])
         # inzwischen offiziell erschienen? -> raus
         official = official_keys(name)
