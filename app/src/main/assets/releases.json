@@ -1,15 +1,5 @@
 [
 {
-"artist": "Ken Carson",
-"title": "00taskforce GRAIL",
-"date": "2026-12-02",
-"type": "leak",
-"cover": null,
-"tracks": [
-"splrBR_hRbU"
-]
-},
-{
 "artist": "Nettspend",
 "title": "til im on top",
 "date": "2026-12-02",
@@ -47,6 +37,16 @@
 "cover": null,
 "tracks": [
 "CK73U6MfHUA"
+]
+},
+{
+"artist": "Ken Carson",
+"title": "Real Business",
+"date": "2026-11-21",
+"type": "leak",
+"cover": null,
+"tracks": [
+"xCPZPmNy6NE"
 ]
 },
 {
@@ -97,6 +97,16 @@
 "cover": null,
 "tracks": [
 "Szlc2-VJ6-o"
+]
+},
+{
+"artist": "Nettspend",
+"title": "Cigarettes",
+"date": "2026-11-12",
+"type": "leak",
+"cover": null,
+"tracks": [
+"fET7ASK2Wo4"
 ]
 },
 {
@@ -230,18 +240,8 @@
 },
 {
 "artist": "Ken Carson",
-"title": "Possession",
-"date": "2026-07-10",
-"type": "single",
-"cover": "covers/ken_carson_18.jpg",
-"tracks": [
-"LJNp06rjfUg"
-]
-},
-{
-"artist": "Ken Carson",
 "title": "xperiment",
-"date": "2026-07-03",
+"date": "2026-07-06",
 "type": "album",
 "cover": "covers/ken_carson_1.jpg",
 "tracks": [
@@ -318,6 +318,16 @@
 "cover": "covers/protect_5.jpg",
 "tracks": [
 "diNEhHKRRKw"
+]
+},
+{
+"artist": "Ken Carson",
+"title": "the acronym",
+"date": "2025-12-11",
+"type": "single",
+"cover": "covers/ken_carson_10.jpg",
+"tracks": [
+"s2cZAbja5qo"
 ]
 }
 ]
