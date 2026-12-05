@@ -1,21 +1,21 @@
 {
 "Ken Carson": {
-"at": "2026-12-02",
+"at": "2026-12-05",
 "songs": [
 {
 "id": "qsulgKg2Rrw",
 "song": "Aquafina",
-"views": 609988
+"views": 611837
 },
 {
 "id": "TUt-QY9WNL0",
 "song": "Free Young Thug",
-"views": 335879
+"views": 336498
 },
 {
 "id": "-p44qgYau9Q",
 "song": "Game Over",
-"views": 188437
+"views": 191738
 },
 {
 "id": "pivgLB-CzTQ",
@@ -25,22 +25,22 @@
 {
 "id": "CacFnmbH-Sc",
 "song": "Balenciaga Boots",
-"views": 148129
+"views": 148300
 },
 {
 "id": "RDAb0XFY-Kw",
 "song": "Ice",
-"views": 136527
+"views": 136778
 },
 {
 "id": "Awa-0aDJZRc",
 "song": "Just Might",
-"views": 63264
+"views": 63577
 },
 {
 "id": "WHkXYh8-QLw",
 "song": "Miss Me",
-"views": 51669
+"views": 52020
 },
 {
 "id": "5300tOoLoT4",
@@ -53,34 +53,44 @@
 "views": 46570
 },
 {
+"id": "G8_8nwNG0Xw",
+"song": "Energy",
+"views": 35034
+},
+{
 "id": "nAqy_AuGhy4",
 "song": "Bosses",
-"views": 34737
+"views": 34951
 },
 {
 "id": "ZHCNmvwBIA0",
 "song": "GET OFF ME",
-"views": 34313
-},
-{
-"id": "G8_8nwNG0Xw",
-"song": "Energy",
-"views": 34076
+"views": 34477
 },
 {
 "id": "NWGDXS4W_ko",
 "song": "Cant Afford It",
-"views": 26638
+"views": 26867
 },
 {
 "id": "CcaumXQmkC4",
 "song": "Private",
-"views": 24473
+"views": 24705
+},
+{
+"id": "9jD3Z0FfVlY",
+"song": "No Photos",
+"views": 23183
+},
+{
+"id": "30C-TdATPBU",
+"song": "No Photos 2024",
+"views": 20311
 },
 {
 "id": "Nk2lwg751Lc",
 "song": "HANDS UP",
-"views": 19453
+"views": 19923
 },
 {
 "id": "w-E817_NYgc",
@@ -90,12 +100,22 @@
 {
 "id": "FPm0VfEa0Wg",
 "song": "Drenched Out",
-"views": 13211
+"views": 13505
 },
 {
 "id": "NfpDZIWHFCM",
 "song": "Misfit",
-"views": 9386
+"views": 9885
+},
+{
+"id": "P8iSVg84EEI",
+"song": "vec",
+"views": 8593
+},
+{
+"id": "oqFfxTGL0-s",
+"song": "Suicidal",
+"views": 8355
 },
 {
 "id": "UmQq6cN4TmU",
@@ -113,29 +133,39 @@
 "views": 2916
 },
 {
+"id": "Iae4W3wJx6M",
+"song": "run it",
+"views": 2878
+},
+{
 "id": "ukMCANQ4VW0",
 "song": "Flexing",
 "views": 2871
 },
 {
-"id": "Iae4W3wJx6M",
-"song": "run it",
-"views": 2703
-},
-{
 "id": "Qq_AzkuI2IU",
 "song": "Die Lit",
-"views": 1696
+"views": 1705
 },
 {
 "id": "OEmnUBLZYCY",
 "song": "Fillin Em",
-"views": 1475
+"views": 1559
+},
+{
+"id": "qBJ_9PN2MPQ",
+"song": "waking up in a castle",
+"views": 770
+},
+{
+"id": "Q97zzwGyDR0",
+"song": "Do It All Maaly Freestyle",
+"views": 765
 },
 {
 "id": "Xrg2W7IOj_Y",
 "song": "GLITCHIN",
-"views": 515
+"views": 523
 },
 {
 "id": "OyXJK3NGdpI",
@@ -146,6 +176,11 @@
 "id": "VqmWI2CjAeo",
 "song": "Olympics",
 "views": 464
+},
+{
+"id": "5Rm9swNJVr4",
+"song": "Famous NEW",
+"views": 307
 },
 {
 "id": "07uCk19WNTk",
@@ -163,64 +198,99 @@
 "views": 49
 },
 {
+"id": "xPt1O3cCLvc",
+"song": "Out Of Luck HarpLeaks",
+"views": 40
+},
+{
+"id": "chbbxExYRzQ",
+"song": "Boyfriend Material HarpLeaks",
+"views": 7
+},
+{
 "id": "yDGxxkDLA7M",
 "song": "Upside Down Cross GRAIL",
-"views": 0
-},
-{
-"id": "9jD3Z0FfVlY",
-"song": "No Photos",
-"views": 0
-},
-{
-"id": "P8iSVg84EEI",
-"song": "vec",
 "views": 0
 },
 {
 "id": "bZdC0r1cb14",
 "song": "london",
 "views": 0
+},
+{
+"id": "xUf7nWLlVVg",
+"song": "Lotto",
+"views": 0
+},
+{
+"id": "qm9n9jrsofI",
+"song": "Hello Kitty",
+"views": 0
+},
+{
+"id": "uiIyTyBI_Q0",
+"song": "TOO MUCH",
+"views": 0
+},
+{
+"id": "QD54MgATixA",
+"song": "Blue Benjamins",
+"views": 0
+},
+{
+"id": "GZ75QZddMZk",
+"song": "Flexin",
+"views": 0
+},
+{
+"id": "UcHHTF6ztU8",
+"song": "Call 911 Its An Emergency",
+"views": 0
+},
+{
+"id": "cqF6g_kBduw",
+"song": "Frazier",
+"views": 0
 }
 ]
 },
 "Bleood": {
-"at": "2026-12-02",
+"at": "2026-12-05",
 "songs": [
 {
 "id": "fI4sq-F6IY0",
 "song": "gygjfacb couple bands",
-"views": 2476
+"views": 2484
 },
 {
 "id": "-ZDZHZZ2r2g",
 "song": "Project X",
-"views": 1650
-},
-{
-"id": "t2HVjdF5Cs4",
-"song": "Sally",
-"views": 776
-},
-{
-"id": "wAWLlqnzlTo",
-"song": "THEY ERASED MY SOCIALS",
-"views": 666
+"views": 1656
 },
 {
 "id": "cf2mECjbZHU",
 "song": "POKER FACE",
-"views": 653
+"views": 990
+},
+{
+"id": "t2HVjdF5Cs4",
+"song": "Sally",
+"views": 779
+},
+{
+"id": "wAWLlqnzlTo",
+"song": "THEY ERASED MY SOCIALS",
+"views": 670
 }
 ]
 },
 "Protect": {
-"at": "2026-12-02",
+"at": "2026-12-05",
 "songs": [
 {
 "id": "WBsWts-J_GE",
 "song": "Tyra Banks",
-"views": 117125
+"views": 117381
 },
 {
 "id": "BUZiRJ5mKis",
@@ -230,37 +300,37 @@
 {
 "id": "IMytNVKNJ5g",
 "song": "Hey Peter",
-"views": 7234
+"views": 7251
 },
 {
 "id": "Zbv6FoqDlpw",
 "song": "like Whitney",
-"views": 6335
+"views": 6343
 },
 {
 "id": "WEAFQidyPD8",
 "song": "quarterback",
-"views": 5064
+"views": 5071
 },
 {
 "id": "Yvm84B142VI",
 "song": "broke hero",
-"views": 4660
+"views": 4662
 },
 {
 "id": "U7jTGY08ExA",
 "song": "world in ur palm",
-"views": 3726
+"views": 3746
 },
 {
 "id": "EO10NRy06qQ",
 "song": "ballhog anthem",
-"views": 3499
+"views": 3507
 },
 {
 "id": "5JoxIumqRVs",
 "song": "pistol so boring",
-"views": 2819
+"views": 2823
 },
 {
 "id": "mPvrIHT3OBY",
@@ -270,12 +340,12 @@
 {
 "id": "Aum84bS-Uds",
 "song": "ight",
-"views": 1678
+"views": 1689
 },
 {
 "id": "4_--aJMVPKU",
 "song": "Fuk A",
-"views": 1549
+"views": 1555
 },
 {
 "id": "5UVh_76vtSI",
@@ -285,7 +355,7 @@
 {
 "id": "FE7fRnn1C9k",
 "song": "ski lodge",
-"views": 1017
+"views": 1019
 },
 {
 "id": "RqbyZN7EIF8",
@@ -295,7 +365,7 @@
 {
 "id": "zVRFHI563Tc",
 "song": "F_CK TSA-Jaeychino",
-"views": 145
+"views": 152
 },
 {
 "id": "vycENdMtWNE",
@@ -305,32 +375,42 @@
 ]
 },
 "OsamaSon": {
-"at": "2026-12-02",
+"at": "2026-12-05",
 "songs": [
 {
 "id": "oluX5IsGHPU",
 "song": "PSYKEOUT",
-"views": 48029
+"views": 48322
 },
 {
 "id": "45qHLdHuMgk",
 "song": "Bands",
-"views": 43853
+"views": 44160
 },
 {
 "id": "5AYZ15v5gKQ",
 "song": "Personas",
-"views": 31355
+"views": 31502
+},
+{
+"id": "YzENrTvCCUw",
+"song": "Victory Lap music video",
+"views": 29409
 },
 {
 "id": "4_-1_LstPBM",
 "song": "Coffin",
-"views": 26431
+"views": 26548
 },
 {
 "id": "yLwqLiZnklA",
 "song": "Shooting Stars",
-"views": 24505
+"views": 24830
+},
+{
+"id": "G_K3gtN1Q98",
+"song": "Filter",
+"views": 21676
 },
 {
 "id": "MHLI-Ou-kR8",
@@ -340,7 +420,7 @@
 {
 "id": "Y5BR5Y6xnW4",
 "song": "Breakout",
-"views": 18139
+"views": 18172
 },
 {
 "id": "_pjruygQm_M",
@@ -360,22 +440,27 @@
 {
 "id": "1zi-IxuZG0I",
 "song": "Psyko",
-"views": 8929
+"views": 9124
 },
 {
 "id": "gIt8gxMCZNQ",
 "song": "Chrome Hearts House",
-"views": 7986
+"views": 8001
 },
 {
 "id": "vN6ABH0nZz0",
 "song": "Reef",
-"views": 7022
+"views": 7087
 },
 {
 "id": "FI2qY8sYOMw",
 "song": "Shoutout",
 "views": 4459
+},
+{
+"id": "N6v0VdQfvXk",
+"song": "Bleed",
+"views": 3369
 },
 {
 "id": "yfs3E6OGeQE",
@@ -385,17 +470,17 @@
 {
 "id": "A392A7WSz_0",
 "song": "100 blues",
-"views": 3254
+"views": 3273
 },
 {
 "id": "cwwwikAwgX4",
 "song": "Secret",
-"views": 2712
+"views": 2740
 },
 {
 "id": "h2myp5SdMOk",
 "song": "Or What",
-"views": 1876
+"views": 1980
 },
 {
 "id": "740dbO98_48",
@@ -408,19 +493,19 @@
 "views": 1399
 },
 {
+"id": "rnbmmBktBCE",
+"song": "Lamez",
+"views": 1232
+},
+{
 "id": "t4Op0UD4KU4",
 "song": "two piece",
 "views": 1173
 },
 {
-"id": "rnbmmBktBCE",
-"song": "Lamez",
-"views": 1161
-},
-{
 "id": "n3ZYAxTxkd4",
 "song": "All Night Long",
-"views": 671
+"views": 678
 },
 {
 "id": "EBhoub7W3mM",
@@ -430,7 +515,7 @@
 {
 "id": "E7Tktaath9k",
 "song": "metro",
-"views": 473
+"views": 477
 },
 {
 "id": "cELTS3XaRx4",
@@ -440,32 +525,37 @@
 {
 "id": "u5EJYnzxaPI",
 "song": "Same To Me",
-"views": 336
+"views": 338
+},
+{
+"id": "o3zS_05nz0Y",
+"song": "Talk bout Sin",
+"views": 165
 }
 ]
 },
 "Nettspend": {
-"at": "2026-12-02",
+"at": "2026-12-05",
 "songs": [
 {
 "id": "UzawvxKfGp0",
 "song": "Nosebleed",
-"views": 163036
+"views": 164040
 },
 {
 "id": "tGJv8PKY8rU",
 "song": "Vogue",
-"views": 111402
+"views": 112177
 },
 {
 "id": "MjowU9aBdl4",
 "song": "Hopscotch",
-"views": 40726
+"views": 41083
 },
 {
 "id": "PibdG_qinBo",
 "song": "Ca$h Cow",
-"views": 37524
+"views": 37803
 },
 {
 "id": "fFI5mXj0T_g",
@@ -475,27 +565,37 @@
 {
 "id": "5AYZ15v5gKQ",
 "song": "Personas",
-"views": 31355
+"views": 31520
+},
+{
+"id": "hfUDea-_uSk",
+"song": "Surf Gang",
+"views": 28035
+},
+{
+"id": "S6ZmiCT7v1E",
+"song": "no waiting",
+"views": 24545
 },
 {
 "id": "6vTNRK0YyN0",
 "song": "Lost It All",
-"views": 24049
+"views": 24243
 },
 {
 "id": "bx1E8HswaHw",
 "song": "i love u Mazzy",
-"views": 21039
+"views": 21082
 },
 {
 "id": "Ay93WAHjrUQ",
 "song": "Fck Prom",
-"views": 19107
+"views": 19399
 },
 {
 "id": "8albpyUOGS4",
 "song": "Doin Me",
-"views": 16912
+"views": 16964
 },
 {
 "id": "anl_e752uyA",
@@ -505,47 +605,92 @@
 {
 "id": "q-KAA34bsxM",
 "song": "Spendin Before Yuh",
-"views": 13389
+"views": 13509
 },
 {
 "id": "Y0o7vW-2GOo",
 "song": "Its Up 2U",
-"views": 12063
+"views": 12152
 },
 {
 "id": "F-G3qvOi09c",
 "song": "when can i sleep",
-"views": 9719
+"views": 9811
+},
+{
+"id": "DCjGf4jp5mA",
+"song": "Gold Rush",
+"views": 8628
 },
 {
 "id": "79_zIUHG4ak",
 "song": "Pop Out",
-"views": 7219
+"views": 7230
 },
 {
 "id": "vN6ABH0nZz0",
 "song": "Reef",
-"views": 7022
+"views": 7082
+},
+{
+"id": "byEhJ_gOUWw",
+"song": "I Still Think About You Music Video 4K",
+"views": 6721
+},
+{
+"id": "G_uyB55151A",
+"song": "Fighting Computers",
+"views": 5612
 },
 {
 "id": "alinvlbikJ4",
 "song": "butterflies",
-"views": 4669
+"views": 4841
 },
 {
 "id": "F_BHcTVcFKw",
 "song": "over you full",
-"views": 4625
+"views": 4647
+},
+{
+"id": "l6JrbcgFyFE",
+"song": "Miss Sex",
+"views": 4565
+},
+{
+"id": "8omsqoa3FYk",
+"song": "can't",
+"views": 4330
+},
+{
+"id": "Qy6amqCNa3I",
+"song": "D&G Coat",
+"views": 4137
 },
 {
 "id": "9DE4gW9tOcM",
 "song": "Nosebleed Full",
-"views": 3827
+"views": 3887
+},
+{
+"id": "qyA4UF1Q_bk",
+"song": "Fck Off",
+"views": 3379
 },
 {
 "id": "8oocdTFurEM",
 "song": "IG Thot",
-"views": 3161
+"views": 3369
+},
+{
+"id": "WChrkoVihDQ",
+"song": "AP",
+"views": 3353
+},
+{
+"id": "wx1ZxdEwZWg",
+"song": "Diamond In The Rough",
+"views": 2727
 },
 {
 "id": "OoREkt9zuMk",
@@ -555,47 +700,92 @@
 {
 "id": "XFfHlY6O_hQ",
 "song": "Beach Dance",
-"views": 2473
+"views": 2484
 },
 {
 "id": "pVldcEZFlro",
 "song": "Haunt U Down",
-"views": 2357
-},
-{
-"id": "Y94AZinN4yY",
-"song": "Macaulay Culkin",
-"views": 2035
+"views": 2414
 },
 {
 "id": "UniDSTG74tU",
 "song": "On The Phone",
-"views": 1964
+"views": 2068
+},
+{
+"id": "Y94AZinN4yY",
+"song": "Macaulay Culkin",
+"views": 2039
+},
+{
+"id": "g9aYqwMI8Fo",
+"song": "Round Town",
+"views": 2014
 },
 {
 "id": "uai3Zes4lGA",
 "song": "Missing Something",
-"views": 1834
+"views": 1879
+},
+{
+"id": "qI-LMaZe91s",
+"song": "lil bitt",
+"views": 1794
+},
+{
+"id": "Szlc2-VJ6-o",
+"song": "Glo",
+"views": 1724
+},
+{
+"id": "B9w9tXoLhDM",
+"song": "JOKER",
+"views": 1627
+},
+{
+"id": "7iLv-3Ewf30",
+"song": "STK",
+"views": 1500
 },
 {
 "id": "1siH77G32GA",
 "song": "In Tha Rich",
-"views": 1363
+"views": 1377
 },
 {
 "id": "fET7ASK2Wo4",
 "song": "Cigarettes",
-"views": 1259
+"views": 1273
+},
+{
+"id": "JB-36ymlqQo",
+"song": "Im Grade A",
+"views": 1066
 },
 {
 "id": "PVfiKsLi8Bc",
 "song": "breaking out",
-"views": 919
+"views": 934
+},
+{
+"id": "_l85UOHTQpY",
+"song": "my wrists",
+"views": 507
+},
+{
+"id": "sT4Q7jQeg74",
+"song": "til im on top",
+"views": 361
+},
+{
+"id": "kPe5odSGI5M",
+"song": "In tha rich Short Version",
+"views": 332
 },
 {
 "id": "ubtQjzy5R84",
 "song": "pirate token",
-"views": 248
+"views": 259
 },
 {
 "id": "8TwlaNnFBTk",
@@ -608,49 +798,19 @@
 "views": 61
 },
 {
-"id": "sT4Q7jQeg74",
-"song": "til im on top",
-"views": 6
-},
-{
 "id": "5O-g6RW7qcA",
 "song": "blicks on the bus",
-"views": 0
-},
-{
-"id": "DCjGf4jp5mA",
-"song": "Gold Rush",
-"views": 0
-},
-{
-"id": "WChrkoVihDQ",
-"song": "AP",
-"views": 0
-},
-{
-"id": "g9aYqwMI8Fo",
-"song": "Round Town",
-"views": 0
-},
-{
-"id": "qyA4UF1Q_bk",
-"song": "Fck Off",
 "views": 0
 },
 {
 "id": "x7DlUHD7hpA",
 "song": "make it work",
 "views": 0
-},
-{
-"id": "G_uyB55151A",
-"song": "Fighting Computers",
-"views": 0
 }
 ]
 },
 "slattuhs": {
-"at": "2026-12-02",
+"at": "2026-12-05",
 "songs": []
 }
 }
