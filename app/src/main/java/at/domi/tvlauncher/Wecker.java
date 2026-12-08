@@ -67,6 +67,8 @@ public class Wecker extends BroadcastReceiver {
         if (!test) schedule(c);   // gleich für morgen planen
         if (!test && !on(c)) return;
         final Context app = c.getApplicationContext();
+        MediaWatcher.log(app, (test ? "Test-Wecker" : "Musik-Wecker") + " hat geklingelt (eingestellt "
+                + p(c).getInt("weckerH", 7) + ":" + String.format(java.util.Locale.ROOT, "%02d", p(c).getInt("weckerM", 0)) + ") -> Tagesmix");
         final Handler h = new Handler(Looper.getMainLooper());
         final PowerManager pm = (PowerManager) app.getSystemService(Context.POWER_SERVICE);
         // Der Fernseher geht nur an, wenn der Stick AUFWACHT (dann schickt er per HDMI-CEC "einschalten").

@@ -172,6 +172,9 @@ public class MainActivity extends Activity {
     View head8v;
     int lSel = 0;
     SongListPanel songList;
+    /** Startseite gerade sichtbar (für den Einfrier-Wächter). */
+    static volatile boolean visible = false;
+    View freezeInfo;
     // Künstler-Suche (Karte am Ende von "Deine Rapper")
     SearchPanel search;
     RapCard searchCard;
@@ -265,6 +268,11 @@ public class MainActivity extends Activity {
         tf.addAction(Intent.ACTION_TIMEZONE_CHANGED);
         registerReceiver(timeSet, tf);
         prefs = getSharedPreferences("domitv", MODE_PRIVATE);
+        // Der Musik-Wecker war vom Test noch an und hat jeden Tag den Tagesmix gestartet: einmalig aus
+        if (!prefs.getBoolean("weckerReset1", false)) {
+            prefs.edit().putBoolean("weckerReset1", true).apply();
+            if (Wecker.on(this)) Wecker.set(this, false, prefs.getInt("weckerH", 7), prefs.getInt("weckerM", 0));
+        }
         LyricsOverlay.party = Loudness.party = prefs.getBoolean("party", false);
         Wecker.schedule(this);
         sel = Math.max(0, Math.min(APPS.length - 1, prefs.getInt("sel", 0)));
@@ -2516,6 +2524,7 @@ public class MainActivity extends Activity {
         }
         ui.postDelayed(new Runnable() { public void run() { autoDrop(); } }, 1200);
         if (!revealed) reveal(false);
+        ui.postDelayed(new Runnable() { public void run() { showFreezeReport(); } }, 2500);
         greet.animate().alpha(1f).setDuration(200).start();
         intro.setVisibility(View.GONE);
         iWords.setTranslationX(0); iWords.setTranslationY(0);
@@ -2569,6 +2578,7 @@ public class MainActivity extends Activity {
         if (saverOn) { hideSaver(true); return; }
         if (quiz != null) { quiz.key(k); return; }
         if (wecker != null) { wecker.key(k); return; }
+        if (freezeInfo != null) { root.removeView(freezeInfo); freezeInfo = null; return; }
         if (songList != null) { songList.key(k); return; }
         if (search != null) { search.key(k); return; }
         if (launching) return;
@@ -2897,6 +2907,26 @@ public class MainActivity extends Activity {
                 });
             }
         }).start();
+    }
+
+    /** Ist Domi TV seit dem letzten Mal eingefroren? Dann einmal zeigen, wo (zum Abfotografieren). */
+    void showFreezeReport() {
+        long at = prefs.getLong("freezeAt", 0);
+        if (at == 0 || at <= prefs.getLong("freezeSeen", 0) || freezeInfo != null) return;
+        prefs.edit().putLong("freezeSeen", at).apply();
+        String log = MediaWatcher.tail(26);
+        int k = log.lastIndexOf("EINGEFROREN");
+        if (k > 0) log = log.substring(Math.max(0, k - 400));
+        TextView t = new TextView(this);
+        t.setTextColor(0xffe8e8e8);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_PX, px(20));
+        t.setTypeface(Typeface.MONOSPACE);
+        t.setBackgroundColor(0xf5101014);
+        t.setPadding(px(40), px(36), px(40), px(36));
+        t.setText("Domi TV ist eingefroren (" + new java.text.SimpleDateFormat("dd.MM. HH:mm", java.util.Locale.ROOT).format(new java.util.Date(at))
+                + ") – bitte ein Foto davon an Claude schicken.  Beliebige Taste schließt.\n\n" + log);
+        freezeInfo = t;
+        root.addView(t, atD(80, 60, 1760, 960));
     }
 
     // ---------- Deine Musik ----------
@@ -3395,6 +3425,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        visible = true;
         // Zurück in Domi TV: Rapper-Mix ist vorbei, JBL-Box wieder trennen (außer per Box-Knopf verbunden)
         MediaWatcher.stop();
         if (libRow != null && songList == null) { buildLibRow(); applyAll(false); }
@@ -3447,6 +3478,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        visible = false;
         ui.removeCallbacks(idleRun);
         hideSaver(false);
         pausedAt = SystemClock.elapsedRealtime();
