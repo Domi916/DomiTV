@@ -1,0 +1,295 @@
+--------- beginning of main
+--------- beginning of system
+12-08 21:56:03.627  3138  3138 I DomiTV  : Gerät stark: false
+12-08 21:56:03.633  3138  3138 I DomiTV  : netflix -> null
+12-08 21:56:03.633  3138  3138 I DomiTV  : youtube -> null
+12-08 21:56:03.633  3138  3138 I DomiTV  : prime -> null
+12-08 21:56:03.633  3138  3138 I DomiTV  : disney -> null
+12-08 21:56:03.633  3138  3138 I DomiTV  : spotify -> null
+--------- beginning of crash
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: FATAL EXCEPTION: AsyncDvrDbTask-0
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: Process: com.android.tv, PID: 3600
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at android.os.AsyncTask$3.done(AsyncTask.java:354)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:383)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:252)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:271)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:764)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: Caused by: android.database.sqlite.SQLiteException: no such column: failed_reason (code 1 SQLITE_ERROR): , while compiling: SELECT _id, priority, type, input_id, channel_id, program_id, program_title, start_time_utc_millis, end_time_utc_millis, season_number, episode_number, episode_title, program_description, program_long_description, program_poster_art_uri, program_thumbnail_uri, state, failed_reason, series_recording_id FROM schedules
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.nativePrepareStatement(Native Method)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.acquirePreparedStatement(SQLiteConnection.java:903)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.prepare(SQLiteConnection.java:514)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at android.database.sqlite.SQLiteSession.prepare(SQLiteSession.java:588)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at android.database.sqlite.SQLiteProgram.<init>(SQLiteProgram.java:58)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at android.database.sqlite.SQLiteQuery.<init>(SQLiteQuery.java:37)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at android.database.sqlite.SQLiteDirectCursorDriver.query(SQLiteDirectCursorDriver.java:46)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at android.database.sqlite.SQLiteDatabase.rawQueryWithFactory(SQLiteDatabase.java:1408)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at android.database.sqlite.SQLiteQueryBuilder.query(SQLiteQueryBuilder.java:399)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at android.database.sqlite.SQLiteQueryBuilder.query(SQLiteQueryBuilder.java:294)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at com.android.tv.dvr.provider.DvrDatabaseHelper.query(DvrDatabaseHelper.java:276)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask$AsyncDvrQueryScheduleTask.doInDvrBackground(AsyncDvrDbTask.java:128)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask$AsyncDvrQueryScheduleTask.doInDvrBackground(AsyncDvrDbTask.java:115)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask.doInBackground(AsyncDvrDbTask.java:65)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at android.os.AsyncTask$2.call(AsyncTask.java:333)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-08 21:56:14.624  3600  3645 E AndroidRuntime: 	... 3 more
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: FATAL EXCEPTION: AsyncDvrDbTask-0
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: Process: com.android.tv, PID: 4043
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at android.os.AsyncTask$3.done(AsyncTask.java:354)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:383)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:252)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:271)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:764)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: Caused by: android.database.sqlite.SQLiteException: no such column: failed_reason (code 1 SQLITE_ERROR): , while compiling: SELECT _id, priority, type, input_id, channel_id, program_id, program_title, start_time_utc_millis, end_time_utc_millis, season_number, episode_number, episode_title, program_description, program_long_description, program_poster_art_uri, program_thumbnail_uri, state, failed_reason, series_recording_id FROM schedules
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.nativePrepareStatement(Native Method)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.acquirePreparedStatement(SQLiteConnection.java:903)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.prepare(SQLiteConnection.java:514)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at android.database.sqlite.SQLiteSession.prepare(SQLiteSession.java:588)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at android.database.sqlite.SQLiteProgram.<init>(SQLiteProgram.java:58)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at android.database.sqlite.SQLiteQuery.<init>(SQLiteQuery.java:37)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at android.database.sqlite.SQLiteDirectCursorDriver.query(SQLiteDirectCursorDriver.java:46)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at android.database.sqlite.SQLiteDatabase.rawQueryWithFactory(SQLiteDatabase.java:1408)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at android.database.sqlite.SQLiteQueryBuilder.query(SQLiteQueryBuilder.java:399)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at android.database.sqlite.SQLiteQueryBuilder.query(SQLiteQueryBuilder.java:294)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at com.android.tv.dvr.provider.DvrDatabaseHelper.query(DvrDatabaseHelper.java:276)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask$AsyncDvrQueryScheduleTask.doInDvrBackground(AsyncDvrDbTask.java:128)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask$AsyncDvrQueryScheduleTask.doInDvrBackground(AsyncDvrDbTask.java:115)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask.doInBackground(AsyncDvrDbTask.java:65)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at android.os.AsyncTask$2.call(AsyncTask.java:333)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-08 21:56:35.252  4043  4072 E AndroidRuntime: 	... 3 more
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: FATAL EXCEPTION: AsyncDvrDbTask-0
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: Process: com.android.tv, PID: 4338
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at android.os.AsyncTask$3.done(AsyncTask.java:354)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:383)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:252)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:271)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:764)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: Caused by: android.database.sqlite.SQLiteException: no such column: failed_reason (code 1 SQLITE_ERROR): , while compiling: SELECT _id, priority, type, input_id, channel_id, program_id, program_title, start_time_utc_millis, end_time_utc_millis, season_number, episode_number, episode_title, program_description, program_long_description, program_poster_art_uri, program_thumbnail_uri, state, failed_reason, series_recording_id FROM schedules
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.nativePrepareStatement(Native Method)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.acquirePreparedStatement(SQLiteConnection.java:903)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.prepare(SQLiteConnection.java:514)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at android.database.sqlite.SQLiteSession.prepare(SQLiteSession.java:588)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at android.database.sqlite.SQLiteProgram.<init>(SQLiteProgram.java:58)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at android.database.sqlite.SQLiteQuery.<init>(SQLiteQuery.java:37)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at android.database.sqlite.SQLiteDirectCursorDriver.query(SQLiteDirectCursorDriver.java:46)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at android.database.sqlite.SQLiteDatabase.rawQueryWithFactory(SQLiteDatabase.java:1408)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at android.database.sqlite.SQLiteQueryBuilder.query(SQLiteQueryBuilder.java:399)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at android.database.sqlite.SQLiteQueryBuilder.query(SQLiteQueryBuilder.java:294)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at com.android.tv.dvr.provider.DvrDatabaseHelper.query(DvrDatabaseHelper.java:276)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask$AsyncDvrQueryScheduleTask.doInDvrBackground(AsyncDvrDbTask.java:128)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask$AsyncDvrQueryScheduleTask.doInDvrBackground(AsyncDvrDbTask.java:115)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask.doInBackground(AsyncDvrDbTask.java:65)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at android.os.AsyncTask$2.call(AsyncTask.java:333)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-08 21:57:17.374  4338  4359 E AndroidRuntime: 	... 3 more
+12-08 21:57:22.429  3138  4413 I DomiTV  : Wetter: ❄  -2° 
+12-08 21:59:48.409  3138  3138 I DomiTV  : netflix -> null
+12-08 21:59:48.409  3138  3138 I DomiTV  : youtube -> null
+12-08 21:59:48.409  3138  3138 I DomiTV  : prime -> null
+12-08 21:59:48.409  3138  3138 I DomiTV  : disney -> null
+12-08 21:59:48.409  3138  3138 I DomiTV  : spotify -> null
+12-08 21:59:53.284  3138  3138 I DomiTV  : netflix -> null
+12-08 21:59:53.284  3138  3138 I DomiTV  : youtube -> null
+12-08 21:59:53.284  3138  3138 I DomiTV  : prime -> null
+12-08 21:59:53.284  3138  3138 I DomiTV  : disney -> null
+12-08 21:59:53.284  3138  3138 I DomiTV  : spotify -> null
+12-08 21:59:55.500  3138  3138 I DomiTV  : Tastenfilter aktiv, flags=32
+12-08 21:59:59.854  3138  3138 I DomiTV  : Fenster: at.domi.tvlauncher / android.widget.FrameLayout
+12-08 21:59:59.854  3138  3138 I DomiTV  : Fenster: at.domi.tvlauncher / android.widget.FrameLayout
+12-08 21:59:59.982  3138  5510 I DomiTV  : Songtext: overseas / Ken Carson Zeilen=33 offset=0
+12-08 22:00:19.409  3138  5526 I DomiTV  : Songtext: friend or foe / bleood Zeilen=59 offset=0
+12-08 22:00:30.378  3138  5536 I DomiTV  : Songtext: stressed / Nettspend Zeilen=36 offset=0
+12-08 22:00:50.215  3138  5568 I DomiTV  : Update: installiert 53, neu 210
+12-08 22:01:00.526  3138  3138 I DomiTV  : Update-Status -1 null
+12-08 22:01:00.876  3138  3138 I DomiTV  : Fenster: com.google.android.packageinstaller / android.widget.FrameLayout
+12-08 22:01:01.848  3138  3138 I DomiTV  : Fenster: com.google.android.packageinstaller / android.app.AlertDialog
+12-08 22:01:01.857  3138  3138 I DomiTV  : Fenster: com.google.android.packageinstaller / com.android.packageinstaller.PackageInstallerActivity
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: FATAL EXCEPTION: AsyncDvrDbTask-0
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: Process: com.android.tv, PID: 5599
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at android.os.AsyncTask$3.done(AsyncTask.java:354)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:383)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:252)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:271)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:764)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: Caused by: android.database.sqlite.SQLiteException: no such column: failed_reason (code 1 SQLITE_ERROR): , while compiling: SELECT _id, priority, type, input_id, channel_id, program_id, program_title, start_time_utc_millis, end_time_utc_millis, season_number, episode_number, episode_title, program_description, program_long_description, program_poster_art_uri, program_thumbnail_uri, state, failed_reason, series_recording_id FROM schedules
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.nativePrepareStatement(Native Method)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.acquirePreparedStatement(SQLiteConnection.java:903)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.prepare(SQLiteConnection.java:514)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at android.database.sqlite.SQLiteSession.prepare(SQLiteSession.java:588)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at android.database.sqlite.SQLiteProgram.<init>(SQLiteProgram.java:58)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at android.database.sqlite.SQLiteQuery.<init>(SQLiteQuery.java:37)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at android.database.sqlite.SQLiteDirectCursorDriver.query(SQLiteDirectCursorDriver.java:46)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at android.database.sqlite.SQLiteDatabase.rawQueryWithFactory(SQLiteDatabase.java:1408)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at android.database.sqlite.SQLiteQueryBuilder.query(SQLiteQueryBuilder.java:399)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at android.database.sqlite.SQLiteQueryBuilder.query(SQLiteQueryBuilder.java:294)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at com.android.tv.dvr.provider.DvrDatabaseHelper.query(DvrDatabaseHelper.java:276)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask$AsyncDvrQueryScheduleTask.doInDvrBackground(AsyncDvrDbTask.java:128)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask$AsyncDvrQueryScheduleTask.doInDvrBackground(AsyncDvrDbTask.java:115)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask.doInBackground(AsyncDvrDbTask.java:65)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at android.os.AsyncTask$2.call(AsyncTask.java:333)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-08 22:01:04.263  5599  5619 E AndroidRuntime: 	... 3 more
+12-08 22:01:06.231  3138  5653 I DomiTV  : Songtext: Lose It / Ken Carson Zeilen=37 offset=0
+12-08 22:01:14.524  3138  3138 I DomiTV  : Shuffle: Shuffle beendet
+12-08 22:01:14.562  3138  3138 I DomiTV  : netflix -> null
+12-08 22:01:14.562  3138  3138 I DomiTV  : youtube -> null
+12-08 22:01:14.562  3138  3138 I DomiTV  : prime -> null
+12-08 22:01:14.562  3138  3138 I DomiTV  : disney -> null
+12-08 22:01:14.562  3138  3138 I DomiTV  : spotify -> null
+12-08 22:01:14.647  3138  3138 I DomiTV  : Fenster: at.domi.tvlauncher / at.domi.tvlauncher.MainActivity
+12-08 22:01:14.762  3138  3138 I DomiTV  : Fenster: at.domi.tvlauncher / at.domi.tvlauncher.MainActivity
+12-08 22:01:24.005  3138  3138 I DomiTV  : netflix -> null
+12-08 22:01:24.005  3138  3138 I DomiTV  : youtube -> null
+12-08 22:01:24.005  3138  3138 I DomiTV  : prime -> null
+12-08 22:01:24.005  3138  3138 I DomiTV  : disney -> null
+12-08 22:01:24.005  3138  3138 I DomiTV  : spotify -> null
+12-08 22:01:24.159  3138  5728 I DomiTV  : Songtext: Skipping Class / Nettspend Zeilen=27 offset=0
+12-08 22:01:25.137  3138  5728 I DomiTV  : Songtext: In It / OsamaSon Zeilen=43 offset=0
+12-08 22:01:25.552  3138  5728 I DomiTV  : Songtext: shiva destroyed us / lattuhs & slattuhs Zeilen=69 offset=0
+12-08 22:01:26.433  3138  5728 I DomiTV  : Songtext: Clutch / Ken Carson Zeilen=63 offset=0
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: FATAL EXCEPTION: AsyncDvrDbTask-0
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: Process: com.android.tv, PID: 5772
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at android.os.AsyncTask$3.done(AsyncTask.java:354)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:383)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:252)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:271)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:764)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: Caused by: android.database.sqlite.SQLiteException: no such column: failed_reason (code 1 SQLITE_ERROR): , while compiling: SELECT _id, priority, type, input_id, channel_id, program_id, program_title, start_time_utc_millis, end_time_utc_millis, season_number, episode_number, episode_title, program_description, program_long_description, program_poster_art_uri, program_thumbnail_uri, state, failed_reason, series_recording_id FROM schedules
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.nativePrepareStatement(Native Method)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.acquirePreparedStatement(SQLiteConnection.java:903)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.prepare(SQLiteConnection.java:514)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at android.database.sqlite.SQLiteSession.prepare(SQLiteSession.java:588)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at android.database.sqlite.SQLiteProgram.<init>(SQLiteProgram.java:58)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at android.database.sqlite.SQLiteQuery.<init>(SQLiteQuery.java:37)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at android.database.sqlite.SQLiteDirectCursorDriver.query(SQLiteDirectCursorDriver.java:46)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at android.database.sqlite.SQLiteDatabase.rawQueryWithFactory(SQLiteDatabase.java:1408)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at android.database.sqlite.SQLiteQueryBuilder.query(SQLiteQueryBuilder.java:399)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at android.database.sqlite.SQLiteQueryBuilder.query(SQLiteQueryBuilder.java:294)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at com.android.tv.dvr.provider.DvrDatabaseHelper.query(DvrDatabaseHelper.java:276)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask$AsyncDvrQueryScheduleTask.doInDvrBackground(AsyncDvrDbTask.java:128)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask$AsyncDvrQueryScheduleTask.doInDvrBackground(AsyncDvrDbTask.java:115)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask.doInBackground(AsyncDvrDbTask.java:65)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at android.os.AsyncTask$2.call(AsyncTask.java:333)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-08 22:01:35.452  5772  5791 E AndroidRuntime: 	... 3 more
+12-08 22:01:37.799  3138  5728 I DomiTV  : Songtext: Go Pro / PROTECT Zeilen=38 offset=0
+12-08 22:01:41.625  3138  5728 I DomiTV  : Songtext: 12 oz rasta mouse / bleood Zeilen=23 offset=0
+12-08 22:01:46.532  3138  5728 I DomiTV  : Songtext: killin / Nettspend Zeilen=80 offset=0
+12-08 22:01:49.103  3138  5728 I DomiTV  : Songtext: disturbing the peace / Ken Carson Zeilen=35 offset=0
+12-08 22:01:52.319  3138  5728 I DomiTV  : Songtext: Geeked Up / Ken Carson Zeilen=41 offset=0
+12-08 22:01:55.992  3138  5728 I DomiTV  : Songtext: moral oral / bleood Zeilen=75 offset=0
+12-08 22:01:59.736  3138  5728 I DomiTV  : Songtext: In It / OsamaSon Zeilen=43 offset=0
+12-08 22:02:03.233  3138  5728 I DomiTV  : Songtext: psycho / Ken Carson Zeilen=52 offset=0
+12-08 22:02:06.853  3138  5728 I DomiTV  : Songtext: 2k tip / bleood Zeilen=80 offset=0
+12-08 22:02:20.146  3138  3138 I DomiTV  : netflix -> null
+12-08 22:02:20.146  3138  3138 I DomiTV  : youtube -> null
+12-08 22:02:20.146  3138  3138 I DomiTV  : prime -> null
+12-08 22:02:20.146  3138  3138 I DomiTV  : disney -> null
+12-08 22:02:20.146  3138  3138 I DomiTV  : spotify -> null
+12-08 22:02:22.198  3138  3138 I DomiTV  : Shuffle: Mediensteuerung nicht verbunden, verbinde neu
+12-08 22:02:22.256  3138  3138 I DomiTV  : Shuffle: [eigener Player] Shuffle gestartet: Stimmung daily (3 Songs)
+12-08 22:02:22.333  3138  3138 E DomiTV  : Overlay nicht möglich
+12-08 22:02:22.333  3138  3138 E DomiTV  : java.lang.IllegalStateException: The specified child already has a parent. You must call removeView() on the child's parent first.
+12-08 22:02:22.333  3138  3138 E DomiTV  : 	at android.view.ViewGroup.addViewInner(ViewGroup.java:5034)
+12-08 22:02:22.333  3138  3138 E DomiTV  : 	at android.view.ViewGroup.addView(ViewGroup.java:4865)
+12-08 22:02:22.333  3138  3138 E DomiTV  : 	at android.view.ViewGroup.addView(ViewGroup.java:4837)
+12-08 22:02:22.333  3138  3138 E DomiTV  : 	at at.domi.tvlauncher.LyricsOverlay.show(LyricsOverlay.java:295)
+12-08 22:02:22.333  3138  3138 E DomiTV  : 	at at.domi.tvlauncher.HomeWatcherService$1.run(HomeWatcherService.java:43)
+12-08 22:02:22.333  3138  3138 E DomiTV  : 	at android.os.Handler.handleCallback(Handler.java:873)
+12-08 22:02:22.333  3138  3138 E DomiTV  : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-08 22:02:22.333  3138  3138 E DomiTV  : 	at android.os.Looper.loop(Looper.java:193)
+12-08 22:02:22.333  3138  3138 E DomiTV  : 	at android.app.ActivityThread.main(ActivityThread.java:6669)
+12-08 22:02:22.333  3138  3138 E DomiTV  : 	at java.lang.reflect.Method.invoke(Native Method)
+12-08 22:02:22.333  3138  3138 E DomiTV  : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:493)
+12-08 22:02:22.333  3138  3138 E DomiTV  : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:858)
+12-08 22:02:22.334  3138  3138 I DomiTV  : Shuffle: Favoriten: Song 1/3 hHgKJNqZapM
+12-08 22:02:22.465  3138  3138 I DomiTV  : Shuffle: Player: wird geladen (com.google.android.webview 66.0.3359.158)
+12-08 22:02:22.496  3138  3138 I DomiTV  : Fenster: at.domi.tvlauncher / android.widget.FrameLayout
+12-08 22:02:22.496  3138  3138 I DomiTV  : Fenster: at.domi.tvlauncher / at.domi.tvlauncher.PlayerHost
+12-08 22:02:22.888  3138  3138 I DomiTV  : Player-JS: Unrecognized feature: 'clipboard-write'.
+12-08 22:02:22.888  3138  3138 I DomiTV  : Player-JS: Unrecognized feature: 'picture-in-picture'.
+12-08 22:02:22.888  3138  3138 I DomiTV  : Player-JS: Unrecognized feature: 'web-share'.
+12-08 22:02:22.989  3138  3138 I DomiTV  : Player-JS: Unrecognized Content-Security-Policy directive 'require-trusted-types-for'.
+12-08 22:02:23.514  3138  3138 I DomiTV  : Player-JS: Uncaught ReferenceError: queueMicrotask is not defined
+12-08 22:02:23.656  3138  3138 I DomiTV  : Player-JS: [Report Only] Refused to load the image 'android-webview-video-poster:default_video_poster/-2374723293856551773' because it violates the following Content Security Policy directive: "img-src https://youtube.com https://*.youtube.com https://youtu.be https://www.youtubekids.com https://www.youtube-nocookie.com https://www.youtubeeducation.com https://*.ytimg.com https://*.ggpht.com https://gstatic.com https://*.gstatic.com https://lh3.google.com https://lh4.google.com https://lh5.google.com https://lh6.google.com https://lh7-eu.google.com https://lh7-qw.google.com https://lh7-rt.google.com https://lh7-us.google.com https://lh3.googleusercontent.com https://lh4.googleusercontent.com https://lh5.googleusercontent.com https://lh6.googleusercontent.com https://lh7-eu.googleusercontent.com https://lh7-qw.googleusercontent.com https://lh7-rt.googleusercontent.com https://lh7-us.googleusercontent.com https://play-lh.googleusercontent.com https://yt3.googleusercontent.com https://yt4.googleusercontent.com https://*.playables.usercontent.goog https://*.allownetworkplayables.usercontent.goog https://*.h5games.usercontent.goog https://donate.static.usercontent.goog https://www.googleadservices.com https://*.doubleclick.net https://*.googlesyndication.com https://*.2mdn.net https://*.googlevideo.com https://www.googletagmanager.com https://video.google.com https://youtube.googleapis.com https://inputtools.google.com https://translate.google.com https://translate.googleapis.com https://clients1.google.com https://accounts.google.com blob: https://www.google.ad https://www.google.ae https://www.google.al https://www.google.am https://www.google.as https://www.google.at https://www.google.az https://www.google.ba https://www.google.be https://www.google.bf https://www.google.bg https://www.google.bi https://www.google.bj https://www.google.bs https://www.google.bt https://www.google.by https://www.google.ca https://www.google.cd https://www.google.cf https://www.google.cg https://www.google.ch https://www.google.ci https://www.google.cl https://www.google.cm https://www.google.cn https://www.google.co.ao https://www.google.co.bw https://www.google.co.ck https://www.google.co.cr https://www.google.co.id https://www.google.co.il https://www.google.co.im https://www.google.co.in https://www.google.co.je https://www.google.co.jp https://www.google.co.ke https://www.google.co.kr https://www.google.co.ls https://www.google.co.ma https://www.google.co.mz https://www.google.co.nz https://www.google.co.th https://www.google.co.tz https://www.google.co.ug https://www.google.co.uk https://www.google.co.uz https://www.google.co.ve https://www.google.co.vi https://www.google.co.za https://www.google.co.zm https://www.google.co.zw https://www.google.com https://www.google.com.af https://www.google.com.ag https://www.google.com.ai https://www.google.com.ar https://www.google.com.au https://www.google.com.bd https://www.google.com.bh https://www.google.com.bn https://www.google.com.bo https://www.google.com.br https://www.google.com.bz https://www.google.com.cn https://www.google.com.co https://www.google.com.cu https://www.google.com.cy https://www.google.com.do https://www.google.com.ec https://www.google.com.eg https://www.google.com.et https://www.google.com.fj https://www.google.com.gh https://www.google.com.gi https://www.google.com.gt https://www.google.com.hk https://www.google.com.jm https://www.google.com.kh https://www.google.com.kw https://www.google.com.lb https://www.google.com.ly https://www.google.com.mm https://www.google.com.mt https://www.google.com.mx https://www.google.com.my https://www.google.com.na https://www.google.com.ng https://www.google.com.ni https://www.google.com.np https://www.google.com.om https://www.google.com.pa https://www.google.com.pe https://www.google.com.pg https://www.google.com.ph https://www.google.com.pk https://www.google.com.pr https://www.google.com.py https://www.google.com.qa https://www.google.com.sa https://www.google.com.sb https://www.google.com.sg 
+12-08 22:02:23.682  3138  3138 I DomiTV  : Shuffle: Player bereit
+12-08 22:02:23.708  3138  3138 I DomiTV  : Shuffle: Player: zu Ende
+12-08 22:02:23.860  3138  3138 I DomiTV  : Shuffle: Player: puffert
+12-08 22:02:24.073  3138  3138 I DomiTV  : Shuffle: Player-Fehler 150 bei hHgKJNqZapM (darf nicht eingebettet werden)
+12-08 22:02:24.074  3138  3138 I DomiTV  : Shuffle: Favoriten: Song 2/3 JFYYpxio08w
+12-08 22:02:24.231  3138  3138 I DomiTV  : Shuffle: Player: puffert
+12-08 22:02:24.350  3138  3138 I DomiTV  : Shuffle: Player-Fehler 150 bei JFYYpxio08w (darf nicht eingebettet werden)
+12-08 22:02:24.352  3138  3138 I DomiTV  : Shuffle: Favoriten: Song 3/3 LVZ71Rqobdo
+12-08 22:02:24.498  3138  3138 I DomiTV  : Shuffle: Player: puffert
+12-08 22:02:24.604  3138  3138 I DomiTV  : Shuffle: Player-Fehler 150 bei LVZ71Rqobdo (darf nicht eingebettet werden)
+12-08 22:02:24.605  3138  3138 I DomiTV  : Shuffle: eigener Player geht hier nicht (Fehler 150, com.google.android.webview 66.0.3359.158) -> YouTube-App
+12-08 22:02:24.608  3138  3138 E DomiTV  : Shuffle: Start fehlgeschlagen
+12-08 22:02:24.608  3138  3138 E DomiTV  : android.content.ActivityNotFoundException: No Activity found to handle Intent { act=android.intent.action.VIEW dat=https://www.youtube.com/... flg=0x10000000 pkg=com.google.android.youtube.tv }
+12-08 22:02:24.608  3138  3138 E DomiTV  : 	at android.app.Instrumentation.checkStartActivityResult(Instrumentation.java:2007)
+12-08 22:02:24.608  3138  3138 E DomiTV  : 	at android.app.Instrumentation.execStartActivity(Instrumentation.java:1673)
+12-08 22:02:24.608  3138  3138 E DomiTV  : 	at android.app.ContextImpl.startActivity(ContextImpl.java:917)
+12-08 22:02:24.608  3138  3138 E DomiTV  : 	at android.app.ContextImpl.startActivity(ContextImpl.java:888)
+12-08 22:02:24.608  3138  3138 E DomiTV  : 	at android.content.ContextWrapper.startActivity(ContextWrapper.java:379)
+12-08 22:02:24.608  3138  3138 E DomiTV  : 	at at.domi.tvlauncher.MediaWatcher.play(MediaWatcher.java:489)
+12-08 22:02:24.608  3138  3138 E DomiTV  : 	at at.domi.tvlauncher.MediaWatcher.play(MediaWatcher.java:428)
+12-08 22:02:24.608  3138  3138 E DomiTV  : 	at at.domi.tvlauncher.MediaWatcher.embedGiveUp(MediaWatcher.java:300)
+12-08 22:02:24.608  3138  3138 E DomiTV  : 	at at.domi.tvlauncher.MediaWatcher.onEmbedError(MediaWatcher.java:281)
+12-08 22:02:24.608  3138  3138 E DomiTV  : 	at at.domi.tvlauncher.EmbedPlayer$Bridge$3.run(EmbedPlayer.java:143)
+12-08 22:02:24.608  3138  3138 E DomiTV  : 	at android.os.Handler.handleCallback(Handler.java:873)
+12-08 22:02:24.608  3138  3138 E DomiTV  : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-08 22:02:24.608  3138  3138 E DomiTV  : 	at android.os.Looper.loop(Looper.java:193)
+12-08 22:02:24.608  3138  3138 E DomiTV  : 	at android.app.ActivityThread.main(ActivityThread.java:6669)
+12-08 22:02:24.608  3138  3138 E DomiTV  : 	at java.lang.reflect.Method.invoke(Native Method)
+12-08 22:02:24.608  3138  3138 E DomiTV  : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:493)
+12-08 22:02:24.608  3138  3138 E DomiTV  : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:858)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: FATAL EXCEPTION: AsyncDvrDbTask-0
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: Process: com.android.tv, PID: 6083
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at android.os.AsyncTask$3.done(AsyncTask.java:354)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:383)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:252)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:271)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:764)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: Caused by: android.database.sqlite.SQLiteException: no such column: failed_reason (code 1 SQLITE_ERROR): , while compiling: SELECT _id, priority, type, input_id, channel_id, program_id, program_title, start_time_utc_millis, end_time_utc_millis, season_number, episode_number, episode_title, program_description, program_long_description, program_poster_art_uri, program_thumbnail_uri, state, failed_reason, series_recording_id FROM schedules
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.nativePrepareStatement(Native Method)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.acquirePreparedStatement(SQLiteConnection.java:903)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.prepare(SQLiteConnection.java:514)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at android.database.sqlite.SQLiteSession.prepare(SQLiteSession.java:588)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at android.database.sqlite.SQLiteProgram.<init>(SQLiteProgram.java:58)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at android.database.sqlite.SQLiteQuery.<init>(SQLiteQuery.java:37)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at android.database.sqlite.SQLiteDirectCursorDriver.query(SQLiteDirectCursorDriver.java:46)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at android.database.sqlite.SQLiteDatabase.rawQueryWithFactory(SQLiteDatabase.java:1408)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at android.database.sqlite.SQLiteQueryBuilder.query(SQLiteQueryBuilder.java:399)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at android.database.sqlite.SQLiteQueryBuilder.query(SQLiteQueryBuilder.java:294)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at com.android.tv.dvr.provider.DvrDatabaseHelper.query(DvrDatabaseHelper.java:276)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask$AsyncDvrQueryScheduleTask.doInDvrBackground(AsyncDvrDbTask.java:128)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask$AsyncDvrQueryScheduleTask.doInDvrBackground(AsyncDvrDbTask.java:115)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask.doInBackground(AsyncDvrDbTask.java:65)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at android.os.AsyncTask$2.call(AsyncTask.java:333)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-08 22:02:35.585  6083  6112 E AndroidRuntime: 	... 3 more
+12-08 22:03:11.891  3138  3138 I DomiTV  : Shuffle: Shuffle beendet
+12-08 22:03:11.951  3138  3138 I DomiTV  : netflix -> null
+12-08 22:03:11.951  3138  3138 I DomiTV  : youtube -> null
+12-08 22:03:11.951  3138  3138 I DomiTV  : prime -> null
+12-08 22:03:11.951  3138  3138 I DomiTV  : disney -> null
+12-08 22:03:11.951  3138  3138 I DomiTV  : spotify -> null
+12-08 22:03:12.122  3138  3138 I DomiTV  : Fenster: at.domi.tvlauncher / at.domi.tvlauncher.MainActivity
+12-08 22:03:12.200  3138  3138 I DomiTV  : Fenster: at.domi.tvlauncher / at.domi.tvlauncher.MainActivity
