@@ -21,22 +21,22 @@
 },
 {
 "artist": "Ken Carson",
-"title": "Out Of Luck HarpLeaks",
-"date": "2026-12-04",
-"type": "leak",
-"cover": null,
-"tracks": [
-"xPt1O3cCLvc"
-]
-},
-{
-"artist": "Ken Carson",
 "title": "waking up in a castle",
 "date": "2026-12-04",
 "type": "leak",
 "cover": null,
 "tracks": [
 "qBJ_9PN2MPQ"
+]
+},
+{
+"artist": "Ken Carson",
+"title": "Out Of Luck HarpLeaks",
+"date": "2026-12-04",
+"type": "leak",
+"cover": null,
+"tracks": [
+"xPt1O3cCLvc"
 ]
 },
 {
@@ -159,7 +159,7 @@
 "title": "xperiment - cartunez",
 "date": "2026-08-27",
 "type": "album",
-"cover": "covers/ken_carson_1.jpg",
+"cover": "covers/ken_carson_0.jpg",
 "tracks": [
 "ejtqa0fo50s",
 "zLQRGafZv94",
@@ -213,7 +213,7 @@
 "title": "Possession",
 "date": "2026-07-10",
 "type": "single",
-"cover": "covers/ken_carson_19.jpg",
+"cover": "covers/ken_carson_18.jpg",
 "tracks": [
 "LJNp06rjfUg"
 ]
@@ -223,7 +223,7 @@
 "title": "xperiment",
 "date": "2026-07-03",
 "type": "album",
-"cover": "covers/ken_carson_2.jpg",
+"cover": "covers/ken_carson_1.jpg",
 "tracks": [
 "ejtqa0fo50s",
 "zLQRGafZv94",
