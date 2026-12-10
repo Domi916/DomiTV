@@ -1,5 +1,25 @@
 [
 {
+"artist": "OsamaSon",
+"title": "Too Fast 4 You!",
+"date": "2026-12-10",
+"type": "single",
+"cover": "covers/osamason_33.jpg",
+"tracks": [
+"I-xQjS19YlA"
+]
+},
+{
+"artist": "Ken Carson",
+"title": "War",
+"date": "2026-12-10",
+"type": "leak",
+"cover": null,
+"tracks": [
+"FdB_7Mhv8zM"
+]
+},
+{
 "artist": "slattuhs",
 "title": "blakkk boi in amerikkkuh",
 "date": "2026-12-04",
@@ -7,16 +27,6 @@
 "cover": "covers/slattuhs_0.jpg",
 "tracks": [
 "OQdbCeJQBHo"
-]
-},
-{
-"artist": "Ken Carson",
-"title": "Boyfriend Material HarpLeaks",
-"date": "2026-12-04",
-"type": "leak",
-"cover": null,
-"tracks": [
-"chbbxExYRzQ"
 ]
 },
 {
