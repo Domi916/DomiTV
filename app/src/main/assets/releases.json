@@ -1,15 +1,5 @@
 [
 {
-"artist": "OsamaSon",
-"title": "Ballin",
-"date": "2026-12-12",
-"type": "leak",
-"cover": null,
-"tracks": [
-"n-WNwhLonXs"
-]
-},
-{
 "artist": "slattuhs",
 "title": "whammi",
 "date": "2026-12-11",
@@ -17,6 +7,16 @@
 "cover": "covers/slattuhs_0.jpg",
 "tracks": [
 "DhBb33ojSho"
+]
+},
+{
+"artist": "OsamaSon",
+"title": "Too Fast 4 You!",
+"date": "2026-12-10",
+"type": "single",
+"cover": "covers/osamason_33.jpg",
+"tracks": [
+"I-xQjS19YlA"
 ]
 },
 {
@@ -233,7 +233,7 @@
 "title": "Possession",
 "date": "2026-07-10",
 "type": "single",
-"cover": "covers/ken_carson_17.jpg",
+"cover": "covers/ken_carson_18.jpg",
 "tracks": [
 "LJNp06rjfUg"
 ]
