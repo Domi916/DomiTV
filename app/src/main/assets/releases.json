@@ -1,5 +1,15 @@
 [
 {
+"artist": "Ken Carson",
+"title": "Check Hit",
+"date": "2026-12-14",
+"type": "leak",
+"cover": null,
+"tracks": [
+"GBeuBOiOMRw"
+]
+},
+{
 "artist": "OsamaSon",
 "title": "Ballin",
 "date": "2026-12-12",
@@ -57,16 +67,6 @@
 "cover": "covers/slattuhs_6.jpg",
 "tracks": [
 "OQdbCeJQBHo"
-]
-},
-{
-"artist": "Ken Carson",
-"title": "Boyfriend Material HarpLeaks",
-"date": "2026-12-04",
-"type": "leak",
-"cover": null,
-"tracks": [
-"chbbxExYRzQ"
 ]
 },
 {
@@ -165,7 +165,7 @@
 "title": "how many",
 "date": "2026-10-15",
 "type": "single",
-"cover": "covers/bleood_6.jpg",
+"cover": "covers/bleood_3.jpg",
 "tracks": [
 "REdY7AKUGYI"
 ]
@@ -175,7 +175,7 @@
 "title": "haunted hills",
 "date": "2026-09-11",
 "type": "ep",
-"cover": "covers/bleood_4.jpg",
+"cover": "covers/bleood_2.jpg",
 "tracks": [
 "m1zoIUa7rBE",
 "f90FoL0zkgQ",
