@@ -57,7 +57,7 @@
 "ken carson|famous": {
 "first": "2026-12-02",
 "old": false,
-"seen": "2026-12-10"
+"seen": "2026-12-16"
 },
 "ken carson|famous new": {
 "first": "2026-12-01",
@@ -158,6 +158,11 @@
 "first": "2026-11-06",
 "old": false,
 "seen": "2026-11-29"
+},
+"nettspend|chemistry": {
+"first": "2026-12-16",
+"old": false,
+"seen": "2026-12-16"
 },
 "nettspend|cigarettes": {
 "first": "2026-11-12",
