@@ -1,6 +1,26 @@
 [
 {
 "artist": "Ken Carson",
+"title": "00taskforce",
+"date": "2026-12-19",
+"type": "leak",
+"cover": null,
+"tracks": [
+"WIASgv9sxxE"
+]
+},
+{
+"artist": "slattuhs",
+"title": "stain",
+"date": "2026-12-18",
+"type": "single",
+"cover": "covers/slattuhs_0.jpg",
+"tracks": [
+"Oim81s4OnA8"
+]
+},
+{
+"artist": "Ken Carson",
 "title": "Maxed Up GT HarpLeaks",
 "date": "2026-12-17",
 "type": "leak",
@@ -30,13 +50,13 @@
 ]
 },
 {
-"artist": "Ken Carson",
-"title": "Blue Benjamins NEW 00TWINZ NOSTYLIST AGC ERA",
-"date": "2026-12-13",
+"artist": "OsamaSon",
+"title": "Ballin",
+"date": "2026-12-12",
 "type": "leak",
 "cover": null,
 "tracks": [
-"Nx6YKjc97T0"
+"n-WNwhLonXs"
 ]
 },
 {
@@ -44,7 +64,7 @@
 "title": "whammi",
 "date": "2026-12-11",
 "type": "single",
-"cover": "covers/slattuhs_0.jpg",
+"cover": "covers/slattuhs_6.jpg",
 "tracks": [
 "DhBb33ojSho"
 ]
@@ -64,7 +84,7 @@
 "title": "blakkk boi in amerikkkuh",
 "date": "2026-12-04",
 "type": "single",
-"cover": "covers/slattuhs_6.jpg",
+"cover": "covers/slattuhs_7.jpg",
 "tracks": [
 "OQdbCeJQBHo"
 ]
@@ -97,16 +117,6 @@
 "cover": null,
 "tracks": [
 "cf2mECjbZHU"
-]
-},
-{
-"artist": "slattuhs",
-"title": "lettuhs",
-"date": "2026-11-27",
-"type": "single",
-"cover": "covers/slattuhs_7.jpg",
-"tracks": [
-"YhE5vBVk1aU"
 ]
 },
 {
