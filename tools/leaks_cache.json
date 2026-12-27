@@ -1,8 +1,18 @@
 {
+"bleood|coat check da tris": {
+"first": "2026-05-27",
+"old": true,
+"seen": "2026-12-27"
+},
 "bleood|poker face": {
 "first": "2026-11-28",
 "old": false,
 "seen": "2026-12-25"
+},
+"bleood|yu": {
+"first": "2026-12-27",
+"old": false,
+"seen": "2026-12-27"
 },
 "ken carson|00taskforce": {
 "first": "2026-12-19",
@@ -72,7 +82,7 @@
 "ken carson|drake idgaf": {
 "first": "2026-12-22",
 "old": false,
-"seen": "2026-12-26"
+"seen": "2026-12-27"
 },
 "ken carson|drenched out new music": {
 "first": "2026-06-30",
@@ -117,7 +127,7 @@
 "ken carson|idgaf": {
 "first": "2026-12-22",
 "old": false,
-"seen": "2026-12-26"
+"seen": "2026-12-27"
 },
 "ken carson|in the lab": {
 "first": "2026-12-25",
@@ -137,7 +147,7 @@
 "ken carson|killed da lobby": {
 "first": "2026-12-22",
 "old": false,
-"seen": "2026-12-26"
+"seen": "2026-12-27"
 },
 "ken carson|lotto": {
 "first": "2026-01-03",
@@ -163,6 +173,11 @@
 "first": "2026-12-04",
 "old": false,
 "seen": "2026-12-16"
+},
+"ken carson|patek": {
+"first": "2024-12-27",
+"old": true,
+"seen": "2026-12-27"
 },
 "ken carson|peppermint ben ten": {
 "first": "2025-12-20",
@@ -232,7 +247,7 @@
 "ken carson|yeat idgaf": {
 "first": "2023-12-23",
 "old": true,
-"seen": "2026-12-26"
+"seen": "2026-12-27"
 },
 "nettspend|all the hoes know": {
 "first": "2024-11-26",
@@ -247,7 +262,7 @@
 "nettspend|chemistry": {
 "first": "2026-12-16",
 "old": false,
-"seen": "2026-12-26"
+"seen": "2026-12-27"
 },
 "nettspend|cigarettes": {
 "first": "2026-11-12",
@@ -287,7 +302,7 @@
 "nettspend|til im on top": {
 "first": "2026-12-02",
 "old": false,
-"seen": "2026-12-26"
+"seen": "2026-12-27"
 },
 "osamason|adolf": {
 "first": "2024-11-26",
@@ -337,7 +352,7 @@
 "osamason|kant kick wit us": {
 "first": "2026-12-24",
 "old": false,
-"seen": "2026-12-26"
+"seen": "2026-12-27"
 },
 "osamason|kill da bih": {
 "first": "2026-11-05",
@@ -352,7 +367,7 @@
 "osamason|maverick flex music": {
 "first": "2024-12-25",
 "old": true,
-"seen": "2026-12-26"
+"seen": "2026-12-27"
 },
 "osamason|one last wish nocturnal": {
 "first": "2026-12-04",
@@ -367,7 +382,7 @@
 "osamason|tear it up new nocturnal": {
 "first": "2026-12-24",
 "old": false,
-"seen": "2026-12-26"
+"seen": "2026-12-27"
 },
 "osamason|too exposed": {
 "first": "2026-11-05",
@@ -377,7 +392,7 @@
 "osamason|trk": {
 "first": "2026-12-22",
 "old": false,
-"seen": "2026-12-26"
+"seen": "2026-12-27"
 },
 "osamason|twin tec": {
 "first": "2023-12-16",
