@@ -1,5 +1,15 @@
 [
 {
+"artist": "Ken Carson",
+"title": "Wakin Up in a Castle",
+"date": "2026-12-29",
+"type": "leak",
+"cover": null,
+"tracks": [
+"61FLZKAYEY4"
+]
+},
+{
 "artist": "Bleood",
 "title": "Cant wait on u",
 "date": "2026-12-29",
@@ -51,26 +61,6 @@
 ]
 },
 {
-"artist": "Ken Carson",
-"title": "What You Say",
-"date": "2026-12-25",
-"type": "leak",
-"cover": null,
-"tracks": [
-"EupDm-jibvQ"
-]
-},
-{
-"artist": "Ken Carson",
-"title": "Begging For Me 2 Stay",
-"date": "2026-12-25",
-"type": "leak",
-"cover": null,
-"tracks": [
-"63MOMbmms-Y"
-]
-},
-{
 "artist": "OsamaSon",
 "title": "KANT KICK WIT US",
 "date": "2026-12-24",
@@ -82,22 +72,22 @@
 },
 {
 "artist": "OsamaSon",
-"title": "Tear It Up Nocturnal",
-"date": "2026-12-24",
-"type": "leak",
-"cover": null,
-"tracks": [
-"leXZWTxP5Oo"
-]
-},
-{
-"artist": "OsamaSon",
 "title": "tear it up",
 "date": "2026-12-22",
 "type": "leak",
 "cover": null,
 "tracks": [
 "ORlsstz4e6c"
+]
+},
+{
+"artist": "OsamaSon",
+"title": "TRK",
+"date": "2026-12-22",
+"type": "leak",
+"cover": null,
+"tracks": [
+"AVY2hoZ9Ezk"
 ]
 },
 {
@@ -138,6 +128,16 @@
 "cover": "covers/osamason_33.jpg",
 "tracks": [
 "I-xQjS19YlA"
+]
+},
+{
+"artist": "Ken Carson",
+"title": "War",
+"date": "2026-12-10",
+"type": "leak",
+"cover": null,
+"tracks": [
+"EEkwMml6ukg"
 ]
 },
 {
