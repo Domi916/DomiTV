@@ -61,6 +61,16 @@
 ]
 },
 {
+"artist": "Ken Carson",
+"title": "What You Say",
+"date": "2026-12-25",
+"type": "leak",
+"cover": null,
+"tracks": [
+"EupDm-jibvQ"
+]
+},
+{
 "artist": "OsamaSon",
 "title": "KANT KICK WIT US",
 "date": "2026-12-24",
@@ -72,12 +82,12 @@
 },
 {
 "artist": "OsamaSon",
-"title": "Tear It Up Nocturnal",
-"date": "2026-12-24",
+"title": "tear it up",
+"date": "2026-12-22",
 "type": "leak",
 "cover": null,
 "tracks": [
-"leXZWTxP5Oo"
+"ORlsstz4e6c"
 ]
 },
 {
@@ -128,16 +138,6 @@
 "cover": "covers/osamason_33.jpg",
 "tracks": [
 "I-xQjS19YlA"
-]
-},
-{
-"artist": "Ken Carson",
-"title": "War",
-"date": "2026-12-10",
-"type": "leak",
-"cover": null,
-"tracks": [
-"EEkwMml6ukg"
 ]
 },
 {
