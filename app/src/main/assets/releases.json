@@ -1,5 +1,25 @@
 [
 {
+"artist": "slattuhs",
+"title": "trenda",
+"date": "2027-01-01",
+"type": "single",
+"cover": "covers/slattuhs_0.jpg",
+"tracks": [
+"phmsAQKhSyM"
+]
+},
+{
+"artist": "Ken Carson",
+"title": "copy cats",
+"date": "2026-12-31",
+"type": "leak",
+"cover": null,
+"tracks": [
+"pfSW0UlC1j0"
+]
+},
+{
 "artist": "Bleood",
 "title": "Cant wait on u",
 "date": "2026-12-29",
@@ -7,16 +27,6 @@
 "cover": null,
 "tracks": [
 "9UtB23gLDTw"
-]
-},
-{
-"artist": "Nettspend",
-"title": "PRP",
-"date": "2026-12-29",
-"type": "leak",
-"cover": null,
-"tracks": [
-"EHfCyaKtNNI"
 ]
 },
 {
@@ -40,21 +50,11 @@
 ]
 },
 {
-"artist": "Ken Carson",
-"title": "off the x NEW 00TWINZ ERA",
-"date": "2026-12-26",
-"type": "leak",
-"cover": null,
-"tracks": [
-"LEjfTj2vboQ"
-]
-},
-{
 "artist": "slattuhs",
 "title": "The Nightmare B5 Xmas",
 "date": "2026-12-25",
 "type": "album",
-"cover": "covers/slattuhs_0.jpg",
+"cover": "covers/slattuhs_1.jpg",
 "tracks": [
 "AMQw7xNoBZU",
 "t_WUUFhbEW0",
@@ -115,7 +115,7 @@
 "title": "stain",
 "date": "2026-12-18",
 "type": "single",
-"cover": "covers/slattuhs_6.jpg",
+"cover": "covers/slattuhs_7.jpg",
 "tracks": [
 "Oim81s4OnA8"
 ]
@@ -128,16 +128,6 @@
 "cover": null,
 "tracks": [
 "wxzfQyOyv_c"
-]
-},
-{
-"artist": "slattuhs",
-"title": "whammi",
-"date": "2026-12-11",
-"type": "single",
-"cover": "covers/slattuhs_7.jpg",
-"tracks": [
-"DhBb33ojSho"
 ]
 },
 {
